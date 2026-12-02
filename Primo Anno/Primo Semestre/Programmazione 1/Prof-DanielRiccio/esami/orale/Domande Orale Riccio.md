@@ -1,428 +1,307 @@
-# Domande Orale — Programmazione 1 (Prof. Daniel Riccio)
+# Domande con Risposte di Programmazione 1 — Prof. Daniel Riccio (ATTENZIONE: NON SONO TUTTE LE DOMANDE POSSIBILI, STUDIATE ANCHE DAL MATERIALE UFFICIALE)
 
-> Raccolta di domande ed esperienze dell'esame orale di **Programmazione 1** con il **Prof. Daniel Riccio**.
->
-> - **Fonte originale:** [Domande Orale Riccio - Gennaio 2021.pdf](./Domande%20Orale%20Riccio%20-%20Gennaio%202021.pdf)
-> - **Nota collaborativa:** Questo file è pensato per essere ampliato nel tempo con nuovi appelli, risposte più dettagliate ed esempi di codice C. Le note contrassegnate con **`Nota:`** o **`Nota correttiva:`** integrano risposte mancanti o correggono imprecisioni presenti negli appunti originali degli studenti.
+> Raccolta consolidata e approfondita delle domande d'esame orale del **Prof. Daniel Riccio**, ricavata dai 18 resoconti reali dell'appello di Gennaio 2021 ([Domande Orale Riccio - Gennaio 2021.pdf](./Domande%20Orale%20Riccio%20-%20Gennaio%202021.pdf)) con risposte completate e verificate rispetto allo standard C. In fondo trovi la sezione **[Domande Più Quotate](#domande-piu-quotate)** con i numeri delle domande più frequenti.
 
----
+**1. Ricorsione: cos'è, su quale principio si basa e differenza rispetto all'iterazione**
+Una funzione ricorsiva è una funzione che, all'interno della propria definizione, richiama sé stessa su istanze progressivamente più piccole dello stesso problema fino a raggiungere un **caso base** risolvibile direttamente (condizione di terminazione). Una volta raggiunto il caso base, le chiamate terminano a ritroso ricomponendo la soluzione finale.
+* **Iterazione:** costruisce la soluzione passo dopo passo mediante cicli (`for`, `while`, `do-while`) aggiornando variabili locali, senza accumulare chiamate sullo stack.
+* **Ricorsione:** scompone il problema in sottoproblemi analoghi sfruttando implicitamente lo stack di sistema per salvare lo stato di ciascuna chiamata.
 
-## Argomenti Più Richiesti (Riepilogo Rapido)
+**2. Vantaggi, svantaggi e limiti della ricorsione: si può sempre trasformare in iterazione?**
+La ricorsione rende il codice più conciso, leggibile e naturale per problemi o strutture dati definiti ricorsivamente (come alberi, liste o *divide et impera*). Tuttavia è generalmente meno efficiente in tempo e memoria, poiché ogni chiamata genera un nuovo *record di attivazione* sullo stack di sistema (con overhead di chiamata e rischio di *stack overflow*).
+Dal punto di vista teorico **ogni funzione ricorsiva può sempre essere riscritta in forma iterativa** (nel caso più generale simulando lo stack manualmente), anche se in diversi problemi la versione iterativa risulta molto più verbosa e meno intuitiva.
 
-- **Ricorsione e Complessità:** ricorsione vs iterazione, record di attivazione sullo stack, stack esplicito, Fibonacci, Torre di Hanoi, complessità di tempo dell'algoritmo e complessità del problema, notazione $O$-grande.
-- **Puntatori e Memoria:** puntatori e dereferenziazione, `void *` e cast (implicito/esplicito), `malloc` / `calloc` / `free`, aritmetica dei puntatori, array vs matrici (`int (*)[N]` vs `int **`), aree di memoria (stack, heap, dati/BSS).
-- **Strutture Dati:** strutture ricorsive (`struct`), `sizeof` e allineamento, stack (LIFO, implementazione su array), code (FIFO, operazioni in $O(1)$, conteggio elementi), liste singolarmente/doppiamente concatenate e circolari, nodo sentinella, inserimento e cancellazione.
-- **Algoritmi di Ricerca e Ordinamento:** ricerca binaria (iterativa e ricorsiva, $O(\log_2 n)$), Bubble Sort (caso migliore e peggiore), Counting Sort ($O(n + k)$, vantaggi e svantaggi), ordinamento di liste.
-- **Linguaggio C:** `typedef`, `union`, `const`, `static`, `extern`, `#define` vs `const`, scope, `char` / `unsigned char` e complemento a 2, stringhe (`'\0'`, `strcmp`, inversione stringa), cicli `for` / `while` / `break` / `continue`, parametri formali/attuali e argomenti del `main` (`argc`, `argv`).
+**3. Gestione delle chiamate a funzione e record di attivazione sullo stack di sistema**
+Ogni volta che una funzione viene invocata (incluso il `main` e ogni chiamata ricorsiva), il sistema riserva sullo **stack di sistema** un **record di attivazione** (*stack frame*), gestito in modalità LIFO. Il record contiene i parametri ricevuti, le variabili locali della chiamata e l'indirizzo di ritorno al chiamante.
+* Nella ricorsione, ogni invocazione genera un frame distinto: per questo una ricorsione profonda consuma molta memoria di stack.
+* Quando una chiamata termina (`return`), il relativo record di attivazione viene rimosso dallo stack e la memoria delle sue variabili locali viene liberata automaticamente, restituendo il controllo alla chiamata precedente.
 
----
+**4. Come simulare la ricorsione evitando i record di attivazione ricorsivi (Stack esplicito)**
+Per mantenere la logica di un algoritmo ricorsivo senza accumulare record di attivazione sullo stack di sistema, si trasforma la funzione in una versione iterativa utilizzando uno **stack esplicito** (allocato ad esempio sull'heap o in un array). Il programmatore effettua manualmente `push` dei parametri/stati da elaborare e `pop` in un ciclo `while` finché lo stack non è vuoto, simulando esplicitamente il comportamento dello stack delle chiamate.
 
-## Appello Gennaio 2021 (Prime 18 persone)
+**5. Come contare quante volte viene chiamata una funzione ricorsiva**
+È possibile tenere traccia del numero di invocazioni incrementando un contatore a ogni ingresso nella funzione ricorsiva, in tre modi principali:
+* passando un puntatore a un contatore come parametro (`int *count`, incrementando `(*count)++`) — soluzione più pulita e riutilizzabile;
+* usando una variabile locale `static int count = 0;` (che conserva il valore tra le chiamate, ma va gestita con attenzione se si richiama la funzione più volte nel programma);
+* usando una variabile globale (sconsigliata per scarsa modularità).
 
-### Persona 1
+**6. Sequenza di Fibonacci: definizione, implementazione ricorsiva, complessità e come migliorarla**
+La successione di Fibonacci è la sequenza di numeri interi in cui i primi due termini sono `1` e `1` (oppure `0` e `1`) e ogni termine successivo è la somma dei due precedenti ($F(n) = F(n - 1) + F(n - 2)$).
+```c
+long fib(long n) {
+    if (n <= 1)
+        return 1;
+    else
+        return fib(n - 1) + fib(n - 2);
+}
+```
+* **Terminazione e complessità della ricorsione ingenua:** si ferma al caso base (`n <= 1`), ma ha complessità temporale esponenziale **$O(2^n)$** (più precisamente $\Theta(\varphi^n)$), perché ogni chiamata genera due chiamate ricorsive ricalcolando moltissime volte gli stessi sottoproblemi.
+* **Come migliorarla (versione iterativa / cicli):** usare uno stack esplicito *non* abbatte il numero di chiamate ripetute. Per portare la complessità a tempo **$O(n)$** e spazio **$O(1)$** si usa un singolo ciclo `for` iterativo che mantiene solo i due valori precedenti (oppure la *memoizzazione* / programmazione dinamica in $O(n)$, o l'esponenziazione matriciale in $O(\log n)$).
 
-- **Che cos'è la ricorsione?**
-  Una funzione che nella sua definizione chiama sé stessa.
-- **Differenza tra ricorsione e iterazione?**
-  Una funzione iterativa costruisce parte della soluzione a ogni passo tramite cicli fino alla soluzione totale. Una funzione ricorsiva riduce gradualmente il problema fino al caso base, per poi ricomporre la soluzione totale durante la risalita dalle chiamate precedenti.
-- **Quando si usa la ricorsione, pur sapendo che è meno efficiente?**
-  La ricorsione permette di scrivere codice più breve e intuitivo, soprattutto su strutture o problemi definiti ricorsivamente. Lo svantaggio è il peso sullo stack dei record di attivazione, perché ogni chiamata alloca un nuovo frame in memoria.
-- **C'è un modo per mantenere il meccanismo evitando di attivare record di attivazione ricorsivi?**
-  Sì, usando uno **stack esplicito** che simula manualmente le chiamate della funzione in forma iterativa.
-- **Che cos'è uno stack?**
-  È una struttura dati astratta con modalità di accesso **LIFO** (*Last In, First Out*).
-- **Ci sono casi in cui una funzione ricorsiva non si può riscrivere in modo iterativo?**
-  In teoria ogni funzione ricorsiva può essere resa iterativa (al limite simulando lo stack di chiamata), ma in alcuni casi il codice iterativo diventa molto meno leggibile e più scomodo da scrivere.
-- **Definizione di complessità di tempo? E complessità del problema?**
-  La complessità temporale di un algoritmo è il numero di operazioni elementari (a costo costante) eseguite dall'algoritmo in funzione della dimensione dell'input.
-  - *Nota:* La **complessità del problema** è la complessità del miglior algoritmo possibile che risolve quel problema (limite inferiore intrinseco).
+**7. Torre di Hanoi: cos'è e qual è la sua complessità**
+La Torre di Hanoi è un rompicapo matematico classico con tre paletti e $n$ dischi di diametro diverso impilati in ordine decrescente su un paletto iniziale. L'obiettivo è spostare l'intera pila su un paletto di destinazione muovendo un solo disco alla volta e senza mai poggiare un disco più grande sopra uno più piccolo.
+* **Soluzione ricorsiva:** per spostare $n$ dischi si spostano $n - 1$ dischi sul paletto di appoggio, si sposta il disco più grande sulla destinazione e poi si spostano gli $n - 1$ dischi sopra di esso ($T(n) = 2T(n - 1) + 1$).
+* **Complessità:** richiede esattamente **$2^n - 1$ mosse**, quindi complessità temporale **$O(2^n)$**.
 
-### Persona 2
+**8. Complessità temporale di un algoritmo e complessità di un problema**
+* **Complessità di tempo di un algoritmo:** misura il numero di operazioni elementari (ciascuna eseguibile in tempo costante) compiute dall'algoritmo in funzione della dimensione $n$ dell'input (tipicamente nel caso peggiore, medio o migliore).
+* **Complessità di un problema:** è la complessità del **miglior algoritmo possibile** in grado di risolvere quel problema (cioè il limite inferiore intrinseco al problema stesso, indipendente dalla singola implementazione). Ad esempio, per Fibonacci l'algoritmo ricorsivo ingenuo è $O(2^n)$, mentre il problema ammette soluzioni in $O(n)$ o $O(\log n)$.
 
-- **Cosa sono i puntatori e come funzionano?**
-  Un puntatore è una variabile che contiene l'indirizzo di memoria di un'altra locazione/variabile. Quando si dichiara una variabile le viene associato un indirizzo in memoria, e il puntatore memorizza tale indirizzo.
-- **Allocazione di memoria dinamica invece che statica?**
-  Si ricorre all'allocazione dinamica quando non si conosce a tempo di compilazione quanto spazio sarà necessario. In C si usano funzioni come `malloc` e `calloc`: `calloc` inizializza i byte allocati a `0`, mentre `malloc` lascia il contenuto non inizializzato.
-- **Cos'è la ricerca binaria e come funziona?**
-  Serve a cercare un elemento in un array **già ordinato**. Si confronta il valore cercato con l'elemento mediano `med`: se è maggiore si continua nella metà destra (`med + 1 .. fine`), se è minore nella metà sinistra (`inizio .. med - 1`).
-  - **Complessità?** $O(\log_2 n)$.
-- **Conviene prima ordinare l'array e poi fare la ricerca binaria?**
-  La ricerca binaria richiede necessariamente che l'array sia ordinato.
-  - *Nota:* Per una singola ricerca non conviene ordinare prima (l'ordinamento costa almeno $O(n \log n)$, più di una ricerca lineare $O(n)$); conviene se si devono effettuare numerose ricerche sullo stesso insieme di dati.
-- **Complessità del Counting Sort?**
-  $O(n + k)$, dove $n$ è il numero di elementi e $k$ l'ampiezza dell'intervallo dei valori.
-  - **Qual è il principale svantaggio?** Richiede array di supporto (non è *in-place*), quindi consuma molta memoria, soprattutto quando $k \gg n$.
-  - **Si può avere un Counting Sort efficiente senza allocare tutta questa memoria?**
-    - *Nota (risposta mancante negli appunti originali):* Se servono solo i valori ordinati (senza dati satellite e senza preservare la stabilità), si può riscrivere direttamente l'array originale usando il solo array dei conteggi di dimensione $k$, eliminando l'array di output. Se invece $k$ è molto grande rispetto a $n$, non è possibile ridurre l'array dei conteggi mantenendo lo schema del Counting Sort e conviene passare ad altri algoritmi (es. Radix Sort o ordinamenti per confronti).
+**9. Notazione O-grande e significato di complessità $O(n)$**
+La notazione **$O$-grande** descrive un **limite asintotico superiore** al tasso di crescita di una funzione al tendere della dimensione dell'input $n \to \infty$, trascurando costanti moltiplicative e termini di ordine inferiore: $f(n) \in O(g(n))$ se esistono costanti $c > 0$ e $n_0 \ge 0$ tali che $f(n) \le c \cdot g(n)$ per ogni $n \ge n_0$.
+Dire che un algoritmo ha complessità **$O(n)$** significa che il numero di operazioni cresce al più linearmente rispetto alla dimensione $n$ dell'input.
 
-### Persona 3
+**10. Cosa sono i puntatori, come funzionano e quanto spazio occupano in memoria**
+Un puntatore è una variabile che memorizza l'**indirizzo di memoria** di un'altra variabile o locazione. Quando si dichiara una variabile le viene associato un indirizzo (`&x`), che può essere salvato in un puntatore tipizzato (`int *p = &x;`).
+* **Dimensione in memoria:** dipende dall'architettura (ampiezza degli indirizzi), non dal tipo puntato: tipicamente **4 byte** su sistemi a 32 bit e **8 byte** su sistemi a 64 bit (a differenza di `int`, che su architetture 64-bit LP64/LLP64 resta normalmente di 4 byte).
 
-- **Che cos'è una struttura ricorsiva?**
-  Una struttura dati che contiene al suo interno un riferimento (puntatore) a un elemento dello stesso tipo.
-  - **Quando definiamo una struttura ricorsiva, perché inseriamo un puntatore `next` invece di una variabile del tipo della struttura stessa?**
-    Perché un campo del tipo della struttura stessa porterebbe a una dimensione infinita (il compilatore non potrebbe calcolare la `sizeof`), mentre un puntatore a struttura ha una dimensione fissa e nota.
-- **Quanta memoria occupa un record (`struct`)?**
-  La somma delle dimensioni dei tipi dei campi contenuti nella struttura.
-  - *Nota correttiva:* Il compilatore può aggiungere byte di **padding** per rispettare i vincoli di allineamento in memoria, quindi `sizeof(struct ...)` può essere maggiore della semplice somma delle dimensioni dei campi.
-- **Come fa a calcolare `sizeof` di una `struct`?**
-  Calcola la dimensione complessiva a tempo di compilazione sommando le dimensioni dei campi e l'eventuale *padding* di allineamento.
-- **Quanto è grande un puntatore?**
-  4 byte su architetture a 32 bit e 8 byte su architetture a 64 bit.
-  - *Nota correttiva:* Negli appunti originali è scritto "vale quanto un `int`", ma su sistemi a 64 bit (LP64/LLP64) `int` resta tipicamente di 4 byte mentre un puntatore occupa 8 byte.
-- **Che cos'è una coda?**
-  Una struttura dati astratta con politica di accesso **FIFO** (*First In, First Out*): si inserisce in coda (*enqueue*) e si estrae dalla testa (*dequeue*) l'elemento inserito meno recentemente.
-- **Che cos'è una lista circolare?**
-  Una lista in cui il puntatore `next` dell'ultimo nodo punta al primo nodo della lista anziché a `NULL`.
-  - **A cosa bisogna stare attenti in una lista circolare?**
-    A riconoscere la fine della scansione per evitare cicli infiniti (poiché non c'è `NULL`): ci si ferma tornando al nodo iniziale oppure utilizzando un nodo fittizio **sentinella**.
-- **Quanto costa inserimento e cancellazione in una coda?**
-  $O(1)$, mantenendo sia un puntatore alla testa sia un puntatore alla coda (così non serve scorrere la lista per raggiungere l'estremità).
+**11. Dereferenziazione di un puntatore e puntatore a `void` (`void *`)**
+* **Dereferenziazione:** consiste nell'applicare l'operatore unario `*` a un puntatore (`*p`) per accedere in lettura o scrittura al valore memorizzato nell'indirizzo puntato.
+* **Puntatore a `void` (`void *`):** è un puntatore generico privo di tipo associato; può contenere l'indirizzo di qualsiasi tipo di dato.
+* **Perché non si può dereferenziare un `void *`:** poiché il compilatore non conosce il tipo del dato puntato, non sa quanti byte leggere né come interpretarli (es. `int` vs `double`). Per dereferenziarlo (o usarlo in aritmetica dei puntatori secondo lo standard C) occorre prima convertirlo tramite cast a un puntatore tipizzato.
 
-### Persona 4
+**12. Casting implicito ed esplicito**
+Il *casting* è la conversione di un valore (o di un puntatore, come `void *`) da un tipo a un altro:
+* **Cast implicito:** effettuato automaticamente dal compilatore secondo le regole di conversione del linguaggio (es. promozione di `int` a `double` in un'espressione mista, oppure conversione di `void *` in `T *` in C).
+* **Cast esplicito:** richiesto forzatamente dal programmatore tramite la sintassi `(nuovo_tipo) espressione`, ad esempio `(int *)malloc(sizeof(int))` oppure `(double)a / b` per evitare la divisione intera.
 
-- **Perché inserire e togliere in una coda costa $O(1)$?**
-  Perché mantenendo un puntatore alla testa e uno alla coda (in lista collegata o doppiamente concatenata), sia l'inserimento in fondo sia l'estrazione in testa richiedono un numero costante di aggiornamenti di puntatori senza dover scorrere la lista.
-- **Cos'è una sentinella in una lista?**
-  È un nodo speciale che non contiene dati applicativi ma marca l'inizio o la fine della lista.
-  - **Quando si usa la sentinella?** Soprattutto nelle liste circolari (o doppiamente concatenate circolari), per semplificare le operazioni di inserimento/cancellazione eliminando casi limite su testa/coda e lista vuota.
-- **In una lista doppiamente concatenata (DL / bidirezionale), come si fa la cancellazione di un nodo?**
-  Si individua il nodo `curr` da eliminare, si collega il campo `next` del nodo precedente al nodo successivo (`curr->prev->next = curr->next`), si collega il campo `prev` del nodo successivo al nodo precedente (`curr->next->prev = curr->prev`) e infine si libera la memoria con `free(curr)`.
-  - **Quali sono i casi?** Lista vuota, lista con un solo elemento, cancellazione in testa, cancellazione in coda e cancellazione di un nodo interno in una lista con $n$ elementi.
-  - **Una coda può essere eliminata dal centro?**
-    - *Nota (risposta mancante negli appunti originali):* No: secondo la specifica dell'ADT coda (FIFO), le uniche operazioni ammesse sono inserimento in coda ed estrazione dalla testa.
-- **Cos'è un array di array?**
-  Una matrice (array bidimensionale).
-- **Data una matrice `M` di dimensione `4x3` (`int M[4][3]`), `M` che tipo è?**
-  - *Risposta negli appunti:* `int **` (puntatore a puntatori).
-  - *Nota correttiva:* Per una matrice statica `int M[4][3]`, `M` ha tipo `int[4][3]` e nelle espressioni decade a **puntatore a un array di 3 interi**, cioè `int (*)[3]`, **non** `int **`. Il tipo `int **` si ha invece allocando dinamicamente un array di puntatori alle singole righe.
-- **Distinzione tra puntatore a vettore di 3 interi e puntatore a puntatore di interi?**
-  - *Risposta negli appunti:* `int *p = &vettore[0];` e `int **v;`.
-  - *Nota correttiva:* Un puntatore a un vettore di 3 interi si dichiara `int (*p)[3];` (incrementando `p` ci si sposta di `3 * sizeof(int)` byte), mentre `int *p = &vettore[0];` è un puntatore al singolo primo intero e `int **v;` è un puntatore a un puntatore a `int`.
+**13. Si può dichiarare una variabile di tipo `void`? Perché?**
+**No**, una dichiarazione come `void x;` è un errore di compilazione. Il tipo `void` è un **tipo incompleto** ("assenza di tipo") privo di dimensione definita, quindi il compilatore non può sapere quanti byte riservare in memoria per `x`. Sono invece consentiti i *puntatori* a `void` (`void *`), perché la dimensione di un puntatore è fissa e nota all'architettura.
 
-### Persona 5
+**14. Allocazione dinamica della memoria: perché si usa, come si scrive `malloc` e ruolo di `void *`**
+L'allocazione dinamica si usa quando **non si conosce a tempo di compilazione** quanta memoria servirà (es. dimensione di un array inserita dall'utente a runtime, o nodi di liste/alberi creati dinamicamente). La memoria viene richiesta sull'**heap** con funzioni di `<stdlib.h>`:
+```c
+int *p = (int *)malloc(n * sizeof(int));
+if (p == NULL) {
+    /* gestione errore di allocazione */
+}
+```
+* **Perché `malloc` restituisce `void *`:** per essere generica e utilizzabile per qualsiasi tipo di dato. Senza `void *` servirebbero funzioni di allocazione diverse per ogni tipo (oppure un puntatore generico a byte come `char *`, com'era nel C pre-ANSI).
+* **Nota sul cast:** in C la conversione da `void *` a `int *` può essere anche implicita, ma il cast esplicito rende evidente il tipo atteso (ed è richiesto in C++).
 
-- **Che cos'è lo scope di una variabile?**
-  La porzione di codice (blocco, funzione o file) in cui la variabile è visibile e accessibile.
-- **Che cos'è una variabile statica (`static`)?**
-  Se dichiarata dentro una funzione, è una variabile locale alla funzione ma con durata estesa all'intera esecuzione del programma: viene inizializzata una sola volta e conserva il proprio valore tra chiamate successive della funzione.
-  - **Qual è il vincolo di una variabile statica?**
-    - *Risposta negli appunti:* Va inizializzata.
-    - *Nota:* L'eventuale inizializzatore deve essere un'espressione costante (valutabile a tempo di compilazione); se omesso, in C viene inizializzata automaticamente a `0`.
-- **Che cos'è una costante (`const`)?**
-  Una variabile il cui valore è fissato all'inizializzazione e non può essere modificato successivamente.
-  - **Perché si usa?** Per proteggere i dati da modifiche accidentali e rendere esplicite le intenzioni nel codice.
-- **Differenza tra dichiarare una `#define` e definire un identificatore `const`?**
-  Della `#define` si occupa il **preprocessore** (sostituzione testuale prima della compilazione, senza tipo né scope di blocco), mentre di `const` si occupa il **compilatore** (possiede tipo, scope e controlli di tipo).
-- **Principio del minimo privilegio?**
-  Principio di sicurezza e buona progettazione secondo cui a un utente o a una componente di codice si concedono solo i permessi minimi necessari per svolgere il proprio compito (in C, ad esempio, passare parametri con `const` se una funzione deve solo leggerli).
-- **Ci sono casi in cui è meglio usare un ciclo `for` rispetto a un `while`?**
-  Il `for` è preferibile quando il ciclo ha inizializzazione, condizione e aggiornamento ben definiti (tipicamente quando il numero di iterazioni è noto o guidato da un contatore); il `while` quando è presente solo una condizione di permanenza.
-- **In che modo scrivo un ciclo infinito con un `while`?**
-  Rendendo la condizione sempre vera, ad esempio `while (1) { ... }`.
-  - **Per uscire da questo loop?** Con l'istruzione `break` (o `return`).
-- **Cosa fa `continue`?**
-  Interrompe l'iterazione corrente del ciclo e passa direttamente alla valutazione della condizione per l'iterazione successiva.
-- **Complessità caso migliore del Bubble Sort?**
-  $n - 1$ confronti, cioè $O(n)$, usando la versione ottimizzata con flag che si arresta se in una passata non avvengono scambi (array già ordinato).
+**15. Differenza tra `malloc` e `calloc`**
+Entrambe allocano memoria dinamicamente sull'heap e restituiscono `void *` (oppure `NULL` in caso di fallimento), ma con due differenze chiave:
+* **Parametri:** `malloc(size_t bytes)` riceve il numero totale di byte; `calloc(size_t n, size_t elem_size)` riceve il numero di elementi e la dimensione del singolo elemento.
+* **Inizializzazione:** `malloc` lascia la memoria **non inizializzata** (valori residui/indeterminati); `calloc` **azzera tutti i bit** della memoria allocata (tutti i byte a `0`).
 
-### Persona 6
+**16. Deallocazione con `free`: vettori statici (`int v[10]`) e puntatori spostati (`free(*p + 5)` / `free(p + 5)`)**
+* **Deallocare `int v[10]`:** **non è possibile** chiamare `free(v)`. Un vettore dichiarato staticamente come variabile locale risiede sullo **stack**, non sull'heap, e viene deallocato automaticamente all'uscita dal blocco/funzione quando il suo record di attivazione viene rimosso.
+* **Errore in `free(*p + 5)` e `free(p + 5)`:** se `p` è ottenuto con `malloc`, scrivere `free(*p + 5)` è doppiamente errato perché `*p + 5` è un valore intero (non un puntatore). Ma anche spostare il puntatore (`q = p + 5; free(q);`) provoca **Undefined Behavior** (crash o corruzione dell'heap): a `free()` va sempre passato **esclusivamente l'indirizzo esatto restituito da `malloc`/`calloc`/`realloc`** (cioè `free(p)`), oppure `NULL`.
 
-- **Come funziona la definizione di un nuovo tipo?**
-  Tramite la parola chiave `typedef`.
-  - **Come usare `typedef` come tipo e come dichiarazione?**
-    - *Nota (domanda da rivedere negli appunti originali):* `typedef` definisce un **alias** (sinonimo) per un tipo esistente — ad esempio `typedef struct nodo { int val; struct nodo *next; } Nodo;` — permettendo poi di scrivere `Nodo x;` al posto di `struct nodo x;`.
-- **Che cos'è un puntatore a `void` (`void *`)?**
-  Un puntatore generico di cui non è specificato il tipo del dato puntato.
-  - **Se non avessi il `void *` in una `malloc`, cosa succede?**
-    - *Nota (risposta mancante negli appunti originali):* Senza `void *`, `malloc` non potrebbe restituire un puntatore generico convertibile a qualsiasi tipo di dato; occorrerebbero funzioni di allocazione diverse per tipo (oppure un tipo byte generico come `char *`, usato nel C pre-ANSI).
-- **Come si chiama l'operazione che trasforma un puntatore a `void` in un tipo diverso?**
-  *Casting* (conversione di tipo).
-- **Differenza tra cast implicito ed esplicito?**
-  Il cast implicito è eseguito automaticamente dal compilatore secondo le regole del linguaggio; quello esplicito è forzato dal programmatore tramite `(tipo) espressione`.
-  - *Nota:* In C (a differenza del C++) `void *` si converte anche implicitamente in qualsiasi puntatore a oggetto `T *`, ma molti docenti preferiscono comunque vedere il cast esplicito con `malloc`.
-- **Quanti valori può comprendere una variabile di tipo `char`?**
-  $2^8 = 256$ valori (per `signed char` l'intervallo è $[-128, 127]$).
-- **Con un `unsigned char`?**
-  Da `0` a `255` ($[0, 255]$).
-- **Differenza tra `char` e `unsigned char`?**
-  L'intervallo di rappresentazione (presenza o assenza del segno).
-- **Che cos'è il complemento a 2?**
-  Una rappresentazione binaria dei numeri interi con segno (si invertono i bit del modulo e si somma 1), che elimina la doppia rappresentazione dello zero e consente di eseguire somme e sottrazioni con la stessa logica circuitale.
+**17. Aree di memoria in C: dove risiedono variabili automatiche, statiche/globali e dinamiche**
+Lo spazio di indirizzamento di un programma C è suddiviso in aree distinte:
+* **Stack:** variabili locali automatiche, parametri delle funzioni e record di attivazione delle chiamate. Gestito automaticamente in modalità LIFO.
+* **Heap:** memoria allocata dinamicamente a runtime tramite `malloc`, `calloc` e `realloc`; gestita manualmente dal programmatore fino alla chiamata a `free`.
+* **Segmento Dati / BSS:** variabili globali e variabili `static` (nel segmento *Data* se inizializzate esplicitamente, in *BSS* se non inizializzate o inizializzate a `0`). Esistono per l'intera durata del programma.
+* **Segmento Codice (Text):** le istruzioni macchina eseguibili del programma.
 
-### Persona 7
+**18. Inizializzazione di un vettore statico senza ciclo `for` e comportamento delle celle non inizializzate**
+In C è possibile inizializzare un array direttamente in dichiarazione tramite lista di inizializzazione, senza cicli `for`:
+* `int a[5] = {1, 2, 3, 4, 5};` assegna tutti gli elementi a partire da `a[0]`.
+* `int a[5] = {0};` azzera tutte le celle dell'array.
+* **Celle non esplicitamente inizializzate:** se si fornisce un'inizializzazione *parziale* (es. `int a[5] = {1, 2};`), oppure se l'array è `static` o globale, tutte le celle rimanenti vengono poste automaticamente a **`0`**. Se invece l'array è locale automatico e completamente privo di inizializzatore (`int a[5];`), le celle contengono valori indeterminati (*garbage*).
 
-- **Come funziona il Counting Sort?**
-  È un algoritmo di ordinamento non basato su confronti e *not in-place*, efficace quando i valori da ordinare sono interi in un intervallo limitato $[0, k]$ (anche con molte ripetizioni). Usa un array di conteggio delle occorrenze (e somme prefisse) e un array di output di supporto per collocare gli elementi in ordine.
-- **Complessità?**
-  $O(n + k)$, dove $n$ è la dimensione dell'array da ordinare e $k$ la dimensione dell'array dei conteggi.
-- **Modo più efficiente per ordinare una lista?**
-  - *Risposta negli appunti:* Bubble Sort ("costa meno").
-  - *Nota correttiva:* Il Bubble Sort è semplice su liste ma ha complessità $O(n^2)$. L'algoritmo più efficiente per ordinare una lista concatenata è il **Merge Sort** in $O(n \log n)$, poiché accede agli elementi sequenzialmente e fonde sottoliste riagganciando solo i puntatori.
-- **Che cos'è la sequenza di Fibonacci?**
-  È una successione di numeri interi in cui i primi due termini sono `1` e `1` (oppure `0` e `1`) e ogni termine successivo è la somma dei due precedenti. In forma ricorsiva ingenua genera $O(2^n)$ chiamate:
+**19. Aritmetica dei puntatori sui vettori e passaggio di array alle funzioni**
+In C il nome di un vettore (nella maggior parte delle espressioni) decade al puntatore al suo primo elemento (`&v[0]`). Con l'aritmetica dei puntatori, `p + i` non aggiunge `i` byte, ma **`i * sizeof(*p)` byte**, puntando direttamente all'elemento `p[i]` (`*(p + i) == p[i]`).
+* **Passaggio di un array a una funzione:** l'array **non viene copiato**; viene passato il puntatore al primo elemento (`int f(int a[], int n)` equivale a `int f(int *a, int n)`). Per questo la funzione può modificare direttamente gli elementi originali e occorre passare a parte la dimensione `n`.
+* **Evitare modifiche:** per impedire alla funzione di modificare gli elementi si dichiara il parametro `const int a[]` (o `const int *a`); per impedire che la funzione riassegni il puntatore locale si usa `int * const a`.
 
-  ```c
-  long fib(long n) {
-      if (n <= 1)
-          return 1;
-      else
-          return fib(n - 1) + fib(n - 2);
-  }
-  ```
+**20. Matrici (array di array), tipo di `int M[4][3]` e distinzione tra `int (*p)[3]`, `int *p` e `int **v`**
+Una matrice statica è un **array di array** memorizzato in modo contiguo per righe (*row-major order*).
+* **Tipo di `int M[4][3]`:** `M` è un array di 4 array di 3 interi (`int[4][3]`). Quando viene usata in un'espressione o passata a una funzione, `M` decade a **puntatore a un array di 3 interi**, cioè **`int (*)[3]`** — **non** `int **`! Il tipo `int **` si ha invece solo quando si alloca dinamicamente un array di puntatori ciascuno diretto a una riga.
+* **Distinzione tra le dichiarazioni:**
+  * `int (*p)[3];` → puntatore a un vettore di 3 interi (`p + 1` avanza di `3 * sizeof(int)` byte).
+  * `int *p = &vettore[0];` → puntatore a un singolo `int` (`p + 1` avanza di `sizeof(int)` byte).
+  * `int **v;` → puntatore a un puntatore a `int` (`v + 1` avanza di `sizeof(int *)` byte).
 
-  *(Nota correttiva: negli appunti originali c'era un refuso `fib(n + 2)` al posto di `fib(n - 2)`.)*
-  - **Come migliorarlo?**
-    - *Risposta negli appunti:* Usando uno stack esplicito.
-    - *Nota correttiva:* Lo stack esplicito elimina la ricorsione di sistema ma ripete comunque i sottoproblemi mantenendo complessità $O(2^n)$. Per scendere a $O(n)$ conviene usare una soluzione **iterativa** con due variabili d'appoggio (spazio $O(1)$) oppure la **memoizzazione** (programmazione dinamica).
-- **Che cos'è la Torre di Hanoi?**
-  È un rompicapo matematico con tre paletti e $n$ dischi di diametro diverso impilati in ordine decrescente su un paletto: occorre spostare l'intera pila su un altro paletto muovendo un disco alla volta e senza mai poggiare un disco più grande sopra uno più piccolo.
-  - **Complessità?** $2^n - 1$ mosse, quindi $O(2^n)$.
-- **Che cos'è una `union`?**
-  È una struttura composta in cui i membri condividono la stessa area di memoria (grande almeno quanto il campo più grande), per cui se ne può utilizzare validamente uno solo alla volta.
+**21. Strutture ricorsive (`struct`): cos'è un tipo ricorsivo e perché si usa un puntatore `next`**
+Un tipo ricorsivo è una struttura dati la cui definizione fa riferimento a sé stessa (esempi tipici: nodi di liste concatenate e di alberi binari):
+```c
+struct Nodo {
+    int valore;
+    struct Nodo *next;
+};
+```
+* **Perché `next` deve essere un puntatore (`struct Nodo *`) e non una variabile `struct Nodo`:** se una `struct Nodo` contenesse direttamente un'altra `struct Nodo` per valore, la sua dimensione sarebbe infinita e il compilatore non potrebbe calcolare `sizeof(struct Nodo)`. Un puntatore invece ha una dimensione fissa e nota (4 o 8 byte), permettendo la definizione ricorsiva.
 
-### Persona 8
+**22. Operatore `sizeof` e occupazione di memoria di un record (`struct`)**
+L'operatore `sizeof` (valutato a tempo di compilazione, salvo il caso dei VLA) restituisce la dimensione in byte di un tipo o di un'espressione.
+Per un record (`struct`), la dimensione non è sempre pari alla semplice somma delle dimensioni dei singoli campi: il compilatore può inserire byte di **padding** (riempimento) tra un campo e l'altro o in coda affinché ogni membro sia allineato a un indirizzo multiplo della propria dimensione naturale, ottimizzando gli accessi in memoria da parte della CPU. Di conseguenza `sizeof(struct S) >= somma(sizeof(campi))`.
 
-- **Allocazione dinamica della memoria?**
-  Si usa quando la quantità di memoria necessaria è nota solo a tempo di esecuzione, tramite `malloc` / `calloc` (es. `int *t = (int *)malloc(sizeof(int));`).
-- **Puntatore a `void`?**
-  Puntatore generico privo di tipo associato (vedi anche Persona 6 e Persona 11).
-- **Posso deallocare con `free` un vettore dichiarato come `int v[10]`?**
-  No: `v` è allocato staticamente sullo stack (non sull'heap con `malloc`/`calloc`), e inoltre `v` non è un puntatore modificabile.
-  - **Chi si occupa di deallocarlo?** Viene deallocato automaticamente al termine del blocco/funzione quando il record di attivazione viene rimosso dallo stack.
-- **Aritmetica dei puntatori sui vettori?**
-  Il nome di un vettore decade a puntatore al suo primo elemento (`&v[0]`). Sommare un intero `i` a un puntatore `p` sposta l'indirizzo di `i * sizeof(*p)` byte, puntando all'elemento `p[i]`.
-- **Creo un array dinamico con `malloc`, poi tramite aritmetica dei puntatori faccio `*p + 5`, e dealloco con `free(*p + 5)`: qual è il problema?**
-  - *Risposta negli appunti:* `free(*p + 5)` non ha senso perché `*p` è un elemento e non un puntatore; suggeriva `q = p + 5; free(q);`.
-  - *Nota correttiva:* Ci sono **due** problemi distinti:
-    1. `*p + 5` dereferenzia `p` e somma `5` al valore intero, non è un puntatore.
-    2. Anche `free(p + 5)` è **errato (Undefined Behavior)**: a `free()` va passato **esclusivamente** il puntatore esatto restituito da `malloc`/`calloc`/`realloc` (oppure `NULL`), quindi `free(p)`.
-- **Differenza tra una stringa e un array di caratteri?**
-  In C una stringa è un array di caratteri che termina con il carattere terminatore nullo `'\0'`.
-- **Posso contare quante volte una funzione ricorsiva viene chiamata?**
-  Sì, incrementando un contatore a ogni invocazione (ad esempio tramite variabile `static` locale, variabile globale o passando un `int *contatore` come parametro).
-- **Differenza tra `static` ed `extern`?**
-  - `static`: su una variabile locale ne conserva il valore tra chiamate successive; su variabili/funzioni globali ne limita la visibilità al singolo file sorgente (*internal linkage*).
-  - `extern`: dichiara una variabile o funzione definita in un altro file (o altrove nel programma) estendendone la visibilità senza allocare nuova memoria.
-- **Differenza tra coda e lista?**
-  La coda è un tipo di dato astratto con accesso vincolato **FIFO** (inserimento in coda, estrazione in testa); la lista è una struttura dati lineare/ricorsiva più generale che consente accessi, inserimenti e cancellazioni in qualsiasi posizione (e può essere usata per implementare una coda).
+**23. Che cos'è una `union`**
+Una `union` è una struttura composta che può dichiarare membri di tipi diversi, ma **tutti i membri condividono la stessa area di memoria** (con dimensione pari almeno a quella del membro più grande). Per questo motivo è possibile utilizzare validamente **un solo membro alla volta**: scrivere in un membro sovrascrive la memoria occupata dagli altri. È utile per risparmiare memoria quando una variabile deve rappresentare alternativamente tipi diversi.
 
-### Persona 9
+**24. Stack (Pila): cos'è e come si implementa tramite array**
+Lo stack è una struttura dati astratta (ADT) con disciplina di accesso **LIFO** (*Last In, First Out*, come una pila di libri): inserimento (`push`) ed estrazione (`pop`) avvengono esclusivamente dalla cima (*top*), entrambi in tempo $O(1)$.
+* **Implementazione con array:** è possibile realizzarlo usando un array di capacità massima `MAX` e un indice intero `top` (inizializzato a `-1`):
+  * `push(x)`: se `top < MAX - 1`, incrementa `top` e scrive `stack[top] = x` (altrimenti *stack overflow*).
+  * `pop()`: se `top >= 0`, restituisce `stack[top--]` (altrimenti *stack underflow*).
 
-- **Che cos'è la Torre di Hanoi e qual è la sua complessità?**
-  Rompicapo matematico con tre paletti e $n$ dischi in ordine decrescente da trasferire rispettando la regola di non porre mai un disco più grande su uno più piccolo. Complessità: $O(2^n)$ ($2^n - 1$ mosse), dove $n$ è il numero di dischi.
-- **Complessità del problema di Fibonacci?**
-  - *Risposta negli appunti:* Sempre $2^n$.
-  - *Nota correttiva:* $O(2^n)$ è la complessità dell'**algoritmo ricorsivo ingenuo**, non del problema; iterativamente si risolve in $O(n)$ (e con esponenziazione di matrici in $O(\log n)$).
-  - **Cicli in Fibonacci?**
-    - *Nota (risposta mancante negli appunti originali):* Nella versione iterativa basta un singolo ciclo `for` che aggiorna a ogni passo gli ultimi due valori (`a`, `b`), in tempo $O(n)$ e spazio $O(1)$.
-- **Che cos'è la complessità?**
-  La misura delle risorse (in particolare tempo/numero di passi o spazio in memoria) necessarie a un algoritmo per risolvere un problema al crescere della dimensione $n$ dell'input.
-- **Che cos'è la complessità del problema?**
-  La complessità del miglior algoritmo possibile che risolve quel problema.
-- **Cos'è uno stack?**
-  Una struttura dati astratta di tipo **LIFO** (*Last In, First Out*), assimilabile a una pila di libri.
-- **È possibile implementare uno stack in un array?**
-  Sì, allocando un array di dimensione fissata (o ridimensionabile) e mantenendo un indice `top` che indica la cima dello stack e controlla overflow/underflow.
-- **Come si calcola la dimensione di un tipo?**
-  Con l'operatore `sizeof`.
-  - **Con un record (`struct`) come funziona?** Restituisce la somma delle dimensioni dei campi contenuti più l'eventuale *padding* di allineamento.
-- **Ciclo infinito con il `for`?**
-  Omettendo le tre espressioni tra parentesi: `for (;;) { ... }`.
-  - **Per uscire dal ciclo infinito?** Con l'istruzione `break`.
-- **Come funziona il Bubble Sort?**
-  Algoritmo di ordinamento *in-place* che confronta e scambia coppie di elementi adiacenti fuori ordine, portando a ogni passata l'elemento massimo (o minimo) nella sua posizione finale.
-  - **Caso peggiore?** Array ordinato esattamente al contrario rispetto all'ordine desiderato ($O(n^2)$ confronti e scambi).
+**25. Coda (Queue): cos'è, differenza dalla lista e perché inserimento e cancellazione costano $O(1)$**
+La coda è un ADT con disciplina di accesso **FIFO** (*First In, First Out*): gli elementi si inseriscono in fondo (`enqueue`) e si estraggono dalla testa (`dequeue`), ovvero esce per primo l'elemento inserito meno recentemente.
+* **Differenza tra coda e lista:** la coda è un tipo astratto con operazioni vincolate alle due estremità (non è ammessa la cancellazione dal centro); la lista è una struttura dati più generale che permette inserimenti, ricerche e cancellazioni in qualsiasi posizione e viene spesso usata come struttura sottostante per implementare una coda.
+* **Perché `enqueue` e `dequeue` costano $O(1)$:** mantenendo due puntatori distinti — uno alla **testa (`head`)** e uno alla **coda (`tail`)** — (su lista singolarmente/doppiamente concatenata, oppure tramite indici `head`/`tail` su array circolare), entrambe le operazioni si riducono a un numero costante di aggiornamenti senza mai scorrere gli $n$ elementi (il costo è **$O(1)$**, non $O(\log n)$).
 
-### Persona 10
+**26. Come contare gli elementi di una coda senza distruggerla**
+Se la struttura coda non mantiene già un campo contatore `size` aggiornato a ogni `enqueue`/`dequeue`, rispettando l'interfaccia astratta FIFO si possono contare gli elementi estraendoli uno alla volta e **inserendoli in una coda di appoggio**; al termine del conteggio (quando la coda originale è vuota), si travasano tutti gli elementi dalla coda di appoggio nuovamente nella coda originale, preservandone ordine e contenuto in tempo $O(n)$. (In alternativa, se si ha accesso interno alla lista sottostante, basta scorrere i nodi con un puntatore temporaneo senza rimuoverli.)
 
-- **Come funziona la ricerca binaria?**
-  Applicabile solo su array già ordinati: confronta l'elemento cercato con l'elemento mediano e restringe la ricerca alla metà precedente o successiva.
-  - **Probabilità di trovare l'elemento al primo colpo nella mediana?** $\frac{1}{n}$ (assumendo che l'elemento sia presente e scelto uniformemente tra gli $n$ elementi).
-- **Se ho un vettore di caratteri posso fare la ricerca binaria?**
-  Sì, purché il vettore sia ordinato, perché i caratteri hanno un ordinamento numerico definito dalla codifica ASCII.
-- **Posso usare i caratteri come tipo intero?**
-  Sì: in C `char` (così come `signed char` e `unsigned char`) è a tutti gli effetti un tipo intero a 1 byte.
-- **Che cos'è un tipo ricorsivo?**
-  - *Nota (risposta mancante negli appunti originali):* Un tipo definito facendo riferimento a sé stesso; in C si realizza con una `struct` che contiene un puntatore al proprio stesso tipo (es. nodo di lista o albero).
-- **Si può dichiarare una variabile di tipo `void`?**
-  - *Nota (risposta mancante negli appunti originali):* No (`void x;` è un errore di compilazione).
-  - **Perché?** Perché `void` è un tipo incompleto privo di dimensione, quindi il compilatore non sa quanta memoria riservare; sono ammessi solo puntatori `void *`.
-- **Come si effettua una cancellazione in una lista singolarmente concatenata (`S_L`)?**
-  - *Nota (risposta mancante negli appunti originali):* Si scorre la lista mantenendo `curr` e il nodo precedente `prev`. Trovato il nodo da rimuovere: se è in testa (`prev == NULL`) si aggiorna `head = curr->next`, altrimenti `prev->next = curr->next`; infine si libera la memoria con `free(curr)`.
+**27. Lista circolare e nodo sentinella: definizione, vantaggi e accortezze**
+* **Lista circolare:** è una lista collegata in cui il puntatore `next` dell'ultimo nodo non punta a `NULL`, bensì torna a puntare al primo nodo della lista (e, se doppiamente concatenata, `head->prev` punta all'ultimo nodo).
+* **A cosa stare attenti:** mancando il marcatore `NULL`, una scansione ingenua rischia un ciclo infinito; occorre quindi memorizzare il nodo di partenza per fermarsi quando si torna a esso, oppure usare una sentinella.
+* **Nodo sentinella:** è un nodo speciale fittizio che non memorizza dati utili, ma funge da marcatore fisso di inizio/fine della lista (in lista vuota punta a sé stesso). Si usa spesso nelle liste circolari (soprattutto doppiamente concatenate) perché elimina tutti i casi speciali su testa, coda e lista vuota, semplificando il codice di inserimento e cancellazione.
 
-### Persona 11
+**28. Cancellazione di un nodo in una lista singolarmente concatenata (`S_L`)**
+In una lista singolarmente concatenata ogni nodo conosce solo il successivo (`next`), quindi per eliminare un nodo occorre mantenere due puntatori durante la scansione: `curr` (nodo corrente) e `prev` (nodo precedente).
+1. Se la lista è vuota (`head == NULL`), non c'è nulla da eliminare.
+2. Si scorre finché `curr != NULL` e `curr->val != chiave`, aggiornando `prev = curr; curr = curr->next;`.
+3. Se il nodo è stato trovato:
+   * **Cancellazione in testa (`prev == NULL`):** si aggiorna `head = curr->next;`.
+   * **Cancellazione in mezzo o in coda:** si aggiorna `prev->next = curr->next;`.
+4. Si rilascia la memoria del nodo rimosso con `free(curr)`.
 
-- **Passaggio di parametri del `main` / funzione?**
-  Il `main` viene invocato dal sistema operativo all'avvio del programma e può ricevere argomenti da riga di comando con firma `int main(int argc, char *argv[])`, dove `argc` è il numero di argomenti e `argv` è un array di stringhe (ciascuna un parametro, con `argv[0]` nome del programma).
-- **Se passo come parametro un array?**
-  - *Risposta negli appunti:* "Lo copiamo con `strcpy`".
-  - *Nota correttiva:* In C un array passato a funzione non viene copiato: decade a puntatore al primo elemento (`T *`), quindi la funzione opera direttamente sull'array originale (spesso si passa anche la lunghezza `n`). `strcpy` serve solo per copiare esplicitamente una stringa C in un altro buffer.
-- **Quando dichiaro `const`, si riferisce a diversi elementi?**
-  - *Nota (risposta mancante negli appunti originali):* Con i puntatori dipende dalla posizione di `const` rispetto a `*`:
-    - `const int *p` (o `int const *p`): dato puntato costante, puntatore modificabile;
-    - `int * const p`: puntatore costante, dato puntato modificabile;
-    - `const int * const p`: sia puntatore sia dato puntato costanti.
-- **Può succedere che si possa cambiare il contenuto e non il valore del puntatore (o viceversa)?**
-  - *Nota (risposta mancante negli appunti originali):* Sì: con `int * const p` si può modificare `*p` (il contenuto) ma non `p` (l'indirizzo); con `const int *p` accade l'opposto.
-- **Cosa significa dereferenziare un puntatore?**
-  Applicare l'operatore `*` per accedere al valore memorizzato nella locazione di memoria puntata dall'indirizzo contenuto nel puntatore.
-- **Perché non si dereferenzia un puntatore a `void`?**
-  Perché un `void *` non conosce il tipo del dato puntato, quindi il compilatore non sa quanti byte leggere né come interpretarli; occorre prima effettuare un cast a un puntatore tipizzato.
-- **Cosa significa usare uno stack esplicito per la ricorsione?**
-  Simulare manualmente nel codice (tramite una struttura dati stack) le chiamate e lo stato che normalmente sarebbero gestiti dallo stack di sistema.
-- **Svantaggio della ricorsione rispetto all'iterazione?**
-  Maggiore consumo di memoria (e rischio di *stack overflow*) e overhead di chiamata, poiché ogni invocazione crea un record di attivazione sullo stack.
-- **Si possono contare gli elementi in una coda?**
-  - *Nota (risposta mancante negli appunti originali):* Sì, estraendo gli elementi uno alla volta finché la coda è vuota (oppure mantenendo un campo contatore `size` aggiornato a ogni `enqueue`/`dequeue`).
-  - **Come posso evitare però di eliminare la coda?**
-    - *Nota (risposta mancante negli appunti originali):* Inserendo ogni elemento estratto in una **coda di appoggio** (per poi ripristinare la coda originale al termine del conteggio), oppure attraversando i nodi senza rimuoverli se si ha accesso alla struttura interna.
+**29. Cancellazione di un nodo (e dell'ultimo nodo) in una lista doppiamente concatenata (`D_L`)**
+In una lista doppiamente concatenata ogni nodo ha sia `prev` sia `next`, quindi dato il puntatore al nodo `curr` da eliminare non serve scorrere per trovare il precedente.
+* **Collegamento generale:** si aggiorna `curr->prev->next = curr->next` e `curr->next->prev = curr->prev`, poi si libera con `free(curr)`.
+* **Tutti i casi da gestire:**
+  1. **Lista vuota:** nessuna operazione.
+  2. **Lista con un solo elemento (`curr == head && curr == tail`):** si impostano `head = NULL` e `tail = NULL`.
+  3. **Cancellazione in testa (`curr == head`):** `head = curr->next; head->prev = NULL;`.
+  4. **Cancellazione dell'ultimo nodo (`curr == tail`):** si salva `tmp = tail`, si aggiorna `tail = tail->prev`, se `tail != NULL` si pone `tail->next = NULL` (altrimenti anche `head = NULL`) e si chiama `free(tmp)` — tutto in **$O(1)$**.
+  5. **Nodo interno:** si collegano `curr->prev` e `curr->next` tra loro e si chiama `free(curr)`.
 
-### Persona 12
+**30. È possibile implementare una lista con un array?**
+**Sì**, è possibile (ad esempio con un array statico/dinamico contiguo oppure simulando i puntatori `next` con un array di indici detto *lista con cursori*). Tuttavia la rappresentazione contigua su array è scomoda per una lista: richiede una dimensione massima prefissata (o riallocazioni `realloc`) e comporta costo **$O(n)$** per spostare gli elementi a ogni inserimento o cancellazione nel mezzo, perdendo il principale vantaggio delle liste collegate.
 
-- **Come avviene il confronto tra 2 stringhe?**
-  Carattere per carattere (fino al terminatore `'\0'`) sia per verificare l'uguaglianza sia per stabilire l'ordine lessicografico.
-  - **Che funzione si occupa del confronto?** `strcmp` (in `<string.h>`), che confronta i codici ASCII dei caratteri e restituisce `< 0`, `0` o `> 0`.
-  - *Nota correttiva:* Negli appunti originali è scritto "le lettere minuscole < maiuscole", ma nella tabella ASCII è l'opposto: le **maiuscole precedono le minuscole** (`'A' = 65 < 'a' = 97`).
-- **Ho 2 stringhe `a` e `b`, e voglio trovare tutti i caratteri in `a` presenti in `b` (le stringhe sono ordinate): come faccio?**
-  - *Risposta negli appunti:* Ricerca di sottostringa con `strstr`.
-  - *Nota correttiva:* `strstr` cerca una sottostringa *contigua*, non i singoli caratteri comuni. Essendo ordinate, si può cercare ogni carattere di `a` in `b` con ricerca binaria in $O(|a| \log |b|)$.
-  - **Si può fare di meglio?**
-    - *Nota:* Sì, con una scansione a **due indici** (*two pointers*, simile al *merge*) in tempo lineare $O(|a| + |b|)$ e spazio $O(1)$ (oppure marcando le presenze in una tabella ASCII di 256 posizioni in $O(|a| + |b|)$).
-- **Passaggio di parametri da linea di comando?**
-  `int main(int argc, char *argv[])`.
-- **Che cos'è un'espressione in C?**
-  Una combinazione sintatticamente valida di operandi (costanti, variabili, chiamate a funzione) e operatori che viene valutata per produrre un valore.
-  - **Qual è l'espressione più semplice?** Una singola costante o variabile (es. `5`, `x`; negli appunti: `i++`).
-- **Rappresentare valori vero e falso in C?**
-  - *Nota (risposta mancante negli appunti originali):* In C `0` rappresenta falso e qualsiasi valore diverso da `0` (tipicamente `1`) rappresenta vero. Dallo standard C99 è disponibile anche `<stdbool.h>` con `bool`, `true` e `false`.
-- **Che cos'è `NULL`?**
-  Una costante/macro che rappresenta il puntatore nullo, ossia un puntatore che non punta ad alcuna locazione valida di memoria.
-- **Come avviene la cancellazione dell'ultimo nodo in una lista doppiamente concatenata (`D_L`)?**
-  - *Nota (risposta mancante negli appunti originali):* Avendo il puntatore `tail`, si salva `tmp = tail`, si aggiorna `tail = tail->prev`, si imposta `tail->next = NULL` (oppure `head = NULL` se era l'unico nodo) e si chiama `free(tmp)` in tempo $O(1)$.
+**31. Ricerca binaria: funzionamento, complessità, versione ricorsiva, ordinamento preventivo, probabilità e uso su caratteri**
+La ricerca binaria individua un elemento `x` in un array **già ordinato** confrontandolo con l'elemento mediano `a[med]` (`med = inizio + (fine - inizio) / 2`):
+* se `a[med] == x`, elemento trovato;
+* se `x > a[med]`, la ricerca prosegue solo nella metà destra (`med + 1 .. fine`);
+* se `x < a[med]`, la ricerca prosegue solo nella metà sinistra (`inizio .. med - 1`).
+* **Complessità:** **$O(\log_2 n)$** nel caso peggiore, perché a ogni passo lo spazio di ricerca si dimezza.
+* **Versione iterativa vs ricorsiva:** si può implementare in modo ricorsivo mantenendo la stessa complessità temporale **$O(\log_2 n)$**, ma con complessità spaziale $O(\log_2 n)$ sullo stack di chiamata rispetto a $O(1)$ della versione iterativa.
+* **Conviene prima ordinare e poi fare ricerca binaria?** La ricerca binaria *richiede* l'array ordinato; tuttavia per una sola ricerca ordinare prima costa almeno $O(n \log n)$ (peggio di una ricerca lineare $O(n)$). Conviene ordinare solo se sullo stesso array verranno effettuate numerose ricerche successive.
+* **Probabilità di trovare l'elemento al primo colpo nella mediana:** **$\frac{1}{n}$** (assumendo che l'elemento cercato sia presente nell'array e scelto uniformemente tra gli $n$ elementi).
+* **Uso su un vettore di caratteri:** **sì**, purché ordinato, perché ogni carattere corrisponde a un codice numerico ordinato nella tabella ASCII.
 
-### Persona 13
+**32. Counting Sort: funzionamento, complessità, svantaggi e riduzione della memoria**
+Il Counting Sort è un algoritmo di ordinamento **non basato su confronti** e **not in-place**, ideale per ordinare $n$ interi compresi in un intervallo noto e limitato $[0, k]$ (anche con molte ripetizioni):
+1. Conta le occorrenze di ogni valore in un array di conteggio `C` di dimensione $k + 1$.
+2. Calcola le somme prefisse su `C` per determinare la posizione finale di ogni elemento.
+3. Ricostruisce l'array ordinato (stabile) in un array di output `B` di dimensione $n$.
+* **Complessità:** tempo **$O(n + k)$** e spazio **$O(n + k)$**.
+* **Principale svantaggio:** richiede array di supporto (non è *in-place*), risultando molto dispendioso in memoria e lento quando $k \gg n$ (intervallo molto ampio con pochi elementi).
+* **Come ridurre la memoria:** se servono solo le chiavi intere senza dati satellite e non è richiesta la stabilità, si può eliminare l'array di output `B` riscrivendo direttamente l'array originale in base ai conteggi di `C` (spazio $O(k)$). Se però $k$ è enorme rispetto a $n$, occorre cambiare algoritmo (es. Radix Sort o ordinamenti per confronti $O(n \log n)$).
 
-- **Allocazione dinamica?**
-  Meccanismo che consente di richiedere memoria sull'heap a tempo di esecuzione quando non si conosce in anticipo la quantità esatta necessaria.
-  - **Perché la facciamo?** Per dimensionare le strutture dati sulle esigenze reali del programma evitando sprechi o limiti fissi.
-  - **Cosa non sappiamo?** La dimensione (numero di elementi/byte) necessaria a tempo di compilazione.
-- **Come si scrive una `malloc`?**
+**33. Bubble Sort: funzionamento, caso migliore e caso peggiore**
+Il Bubble Sort è un algoritmo di ordinamento *in-place* basato su confronti: scorre ripetutamente l'array confrontando coppie di elementi adiacenti e scambiandole se fuori ordine, facendo "risalire" a ogni passata l'elemento massimo (o minimo) nella sua posizione definitiva in fondo.
+* **Caso peggiore:** array ordinato esattamente al contrario → **$O(n^2)$** confronti e scambi.
+* **Caso migliore:** array già ordinato → con l'ottimizzazione del **flag di scambio** (che interrompe l'algoritmo se un'intera passata non esegue alcuno scambio) esegue soltanto **$n - 1$ confronti**, cioè **$O(n)$**.
 
-  ```c
-  int *p;
-  p = (int *)malloc(sizeof(int));
-  ```
+**34. Ordinamento di una lista collegata: Bubble Sort vs Merge Sort**
+Su una lista concatenata non si dispone dell'accesso casuale in $O(1)$ tipico degli array.
+* Il **Bubble Sort** è semplice da implementare su lista (scambiando valori o puntatori tra nodi adiacenti), ma resta lento nel caso peggiore e medio ($O(n^2)$).
+* L'algoritmo asintoticamente **più efficiente per ordinare una lista è il Merge Sort**, che raggiunge complessità **$O(n \log n)$** garantita: divide la lista a metà (es. con due puntatori lento/veloce) e fonde le sottoliste ordinate modificando solo i puntatori `next` senza richiedere array di appoggio.
 
-  *(Verificare sempre che `p != NULL` prima di usarla e rilasciare con `free(p)`.)*
-  - **Perché si fa un cast?** Per convertire il `void *` restituito da `malloc` nel tipo di puntatore desiderato (in C il cast è facoltativo, ma spesso usato per chiarezza).
+**35. Definizione di nuovi tipi con `typedef` (e uso con le `struct`)**
+La parola chiave `typedef` permette di definire un **alias (sinonimo)** per un tipo di dato esistente, migliorando leggibilità e portabilità del codice (non crea un tipo semanticamente distinto, ma un nuovo nome per lo stesso tipo).
+* **Uso più frequente (nelle `struct`):** evita di dover scrivere ogni volta la parola chiave `struct` nelle dichiarazioni:
+```c
+typedef struct nodo {
+    int dato;
+    struct nodo *next;
+} Nodo;
 
-### Persona 14
+Nodo *testa = NULL;
+```
 
-- **Differenza tra `malloc` e `calloc`?**
-  `calloc(n, size)` alloca spazio per `n` elementi da `size` byte e inizializza tutti i byte a `0`; `malloc(bytes)` alloca semplicemente i byte richiesti senza inizializzarne il contenuto.
-- **Se dichiaro un vettore staticamente, che succede se non inizializzo tutte le celle?**
-  Se viene inizializzato parzialmente (es. `int a[5] = {1, 2};`) oppure è `static`/globale, le celle non specificate vengono poste automaticamente a `0`.
-  - *Nota:* Se invece è un array locale automatico **completamente non inizializzato** (`int a[5];`), contiene valori indeterminati (*garbage*).
-- **Modo comodo per inizializzare un vettore senza il ciclo `for`?**
-  Usare la lista di inizializzazione: `int a[5] = {0};` (azzera tutto l'array) oppure `int a[5] = {1, 2, 3, 4, 5};`.
-- **Aree di memoria dove vanno le variabili statiche e dinamiche?**
-  - *Risposta negli appunti:* Stack e heap.
-  - *Nota correttiva:* Le variabili **locali automatiche** vanno sullo **stack**, la memoria **dinamica** (`malloc`/`calloc`) sull'**heap**, mentre le variabili **globali e `static`** risiedono nel segmento **dati / BSS**.
-- **Cosa ci finisce nello stack di sistema?**
-  I record di attivazione delle chiamate a funzione (variabili locali del `main` e delle altre funzioni chiamate, parametri e indirizzi di ritorno).
-- **Come viene gestita una chiamata a funzione?**
-  A ogni chiamata viene creato un **record di attivazione** (*stack frame*) gestito secondo politica LIFO sullo stack di sistema.
-  - **Come e dove riserva la memoria?** Sullo stack di sistema, allocando un nuovo frame al momento della chiamata e liberandolo al termine (`return`).
-- **Come funziona il passaggio di parametri?**
-  In C il passaggio è sempre **per valore**; per modificare una variabile del chiamante si passa (per valore) il suo indirizzo tramite puntatore, simulando il passaggio per riferimento.
-- **La ricorsione ha comunque a che vedere con lo stack di attivazione, perché?**
-  Perché ogni chiamata ricorsiva è una chiamata a funzione e crea un proprio record di attivazione distinto sullo stack.
-- **Cosa succede quando una chiamata ricorsiva termina?**
-  Il relativo record di attivazione viene rimosso dallo stack e la memoria locale deallocata, restituendo il controllo alla chiamata precedente.
-- **Su cosa si basa il principio della ricorsione?**
-  Sulla scomposizione del problema in sottoproblemi più piccoli dello stesso tipo fino al raggiungimento di un **caso base** risolvibile direttamente.
-  - **Come funziona?** Le chiamate scendono verso il caso base accumulando frame sullo stack, poi risalgono combinando i risultati parziali.
-- **Che cos'è la serie di Fibonacci?**
-  Successione di interi i cui primi due elementi sono `1` e `1` e ciascun elemento successivo è la somma dei due precedenti.
-  - **La sua funzione ricorsiva?**
+**36. Scope di una variabile e differenza tra `static` ed `extern`**
+Lo **scope** (ambito di visibilità) è la regione di codice (blocco, funzione o unità di traduzione/file) in cui un identificatore è visibile e accessibile.
+* **`static` (su variabile locale):** la variabile mantiene lo scope locale alla funzione, ma ha **durata statica** (non viene distrutta al termine della funzione): viene inizializzata una sola volta prima dell'esecuzione (con espressione costante; se omessa vale `0`) e conserva il proprio valore tra chiamate successive.
+* **`static` (su variabile o funzione globale):** ne limita la visibilità al solo file sorgente corrente (*internal linkage*).
+* **`extern`:** dichiara una variabile o funzione definita in un altro file sorgente (o altrove nel programma), estendendone la visibilità senza allocare nuova memoria.
 
-    ```c
-    long fibo(long n) {
-        if (n <= 1)
-            return 1;
-        else
-            return fibo(n - 1) + fibo(n - 2);
-    }
-    ```
+**37. Costanti `const`, differenza tra `#define` e `const` e principio del minimo privilegio**
+Una variabile `const` ha un valore fissato all'inizializzazione che il compilatore impedisce di modificare successivamente.
+* **Differenza `#define` vs `const`:**
+  * `#define MAX 100` è gestita dal **preprocessore** prima della compilazione: esegue una pura sostituzione testuale, non ha un tipo né rispetta lo scope dei blocchi.
+  * `const int MAX = 100;` è gestita dal **compilatore**: ha un tipo preciso, rispetta lo scope, consente controlli di tipo e compare nei simboli di debug.
+* **Principio del minimo privilegio:** principio di progettazione e sicurezza secondo cui ogni modulo o funzione deve ricevere solo i permessi strettamente necessari per svolgere il proprio compito. In C si applica ad esempio marcando come `const` i puntatori passati a funzioni che devono solo leggere i dati senza modificarli.
 
-  - **Quando si ferma la ricorsione?** Quando raggiunge il caso base (`n <= 1`).
-  - **Complessità di Fibonacci?** $O(2^n)$.
-    - **Perché?** Perché ogni chiamata non base genera due nuove chiamate ricorsive formando un albero binario di chiamate di altezza $\approx n$.
+**38. Uso di `const` con i puntatori: dato costante vs puntatore costante**
+Quando `const` viene usato insieme ai puntatori, il suo significato dipende dalla posizione rispetto all'asterisco `*` (si legge da destra verso sinistra):
+* `const int *p` (oppure `int const *p`): **puntatore a intero costante** — si può modificare l'indirizzo salvato in `p` (`p++`), ma **non** il valore puntato (`*p = 5;` è errore).
+* `int * const p`: **puntatore costante a intero** — si può modificare il valore puntato (`*p = 5;`), ma **non** l'indirizzo contenuto in `p` (`p++` è errore).
+* `const int * const p`: sia il puntatore sia il valore puntato sono costanti (non modificabili).
 
-### Persona 15
+**39. Tipi `char`, `unsigned char`, uso dei caratteri come interi e complemento a 2**
+In C il tipo `char` occupa **1 byte (8 bit)** ed è a tutti gli effetti un **tipo intero** (i caratteri sono rappresentati tramite il loro codice numerico ASCII, per cui si possono confrontare e usare in espressioni aritmetiche):
+* **Valori rappresentabili:** $2^8 = 256$ valori distinti.
+* **`signed char`:** intervallo **$[-128, 127]$**.
+* **`unsigned char`:** intervallo **$[0, 255]$** (senza segno).
+* **Differenza:** l'intervallo di rappresentazione (presenza o assenza del bit di segno; la *signedness* del semplice `char` dipende dall'implementazione).
+* **Complemento a 2:** sistema di rappresentazione binaria dei numeri interi con segno in cui l'opposto di un numero si ottiene invertendo tutti i bit e sommando `1`. Elimina la doppia rappresentazione dello zero (`+0`/`-0`) e consente di eseguire somme e sottrazioni con lo stesso circuito sommatore.
 
-- **Ricerca binaria: cos'è?**
-  Algoritmo di ricerca *divide et impera* che dimezza a ogni passo lo spazio di ricerca confrontando il valore cercato con l'elemento mediano.
-  - **Quando si usa?** Quando si cerca un elemento in un vettore già ordinato.
-  - **Complessità?** $O(\log_2 n)$.
-  - **È possibile implementarla in modo ricorsivo?** Sì.
-    - **Complessità della versione ricorsiva?** Stessa complessità temporale $O(\log_2 n)$ della versione iterativa, perché a ogni chiamata il vettore viene dimezzato (ma occupa $O(\log_2 n)$ spazio sullo stack invece di $O(1)$).
-- **Che cos'è una coda?**
-  Una struttura dati astratta con politica **FIFO**.
-  - **Costo eliminazione e inserimento?**
-    - *Risposta negli appunti:* `log n`.
-    - *Nota correttiva:* Inserimento (`enqueue`) ed eliminazione (`dequeue`) in una coda costano **$O(1)$** (sia su array circolare sia su lista con puntatori a testa e coda), **non** $O(\log n)$.
+**40. Stringhe in C: differenza dagli array di caratteri, confronto (`strcmp`), caratteri comuni tra stringhe ordinate e inversione**
+* **Stringa vs array di caratteri:** una stringa in C è un array di `char` terminato obbligatoriamente dal **carattere nullo `'\0'`** (valore ASCII `0`). Senza `'\0'` è un semplice array di caratteri e le funzioni di `<string.h>` non saprebbero dove fermarsi.
+* **Confronto tra due stringhe (`strcmp`):** confronta le due stringhe carattere per carattere (fino a `'\0'`) in base ai codici ASCII (ordine lessicografico), restituendo `0` se uguali, `< 0` se la prima precede la seconda, `> 0` altrimenti. Attenzione: nella tabella ASCII **le lettere maiuscole precedono le minuscole** (`'A' = 65 < 'a' = 97`).
+* **Trovare tutti i caratteri di `a` presenti in `b` (stringhe ordinate):** `strstr` non è adatta perché cerca una sottostringa *contigua*. Sfruttando l'ordinamento si può eseguire una ricerca binaria in `b` per ogni carattere di `a` in $O(|a| \log |b|)$, oppure — **soluzione ottima** — una scansione lineare a **due indici** (*two pointers*, avanzando l'indice sul carattere minore) in tempo **$O(|a| + |b|)$** e spazio $O(1)$ (in alternativa, tabella booleana ASCII da 256 elementi in $O(|a| + |b|)$).
+* **Invertire una stringa sul posto:** si usano due indici, `i = 0` e `j = strlen(s) - 1`; finché `i < j` si scambiano `s[i]` e `s[j]` con una variabile temporanea, incrementando `i` e decrementando `j`.
 
-### Persona 16
+**41. Passaggio di parametri alle funzioni: parametri formali vs attuali, per valore e simulazione per riferimento**
+* **Parametri formali:** le variabili dichiarate tra parentesi nell'intestazione/definizione della funzione (es. `void scambia(int *a, int *b)`).
+* **Parametri attuali (argomenti):** i valori o le espressioni effettivamente passati nel punto di chiamata (es. `scambia(&x, &y)`).
+* **Meccanismo di passaggio in C:** il C passa sempre i parametri **per valore** (la funzione riceve una copia del parametro attuale). Per modificare una variabile del chiamante si passa per valore il suo **indirizzo tramite puntatore**: dereferenziandolo (`*a`), la funzione agisce direttamente sulla locazione di memoria originale (simulando il passaggio per riferimento).
 
-- **Strutture dati ricorsive?**
-  Liste collegate (e alberi).
-- **Ordinamento per ordinare una lista?**
-  Bubble Sort *(nota: per efficienza asintotica $O(n \log n)$ su liste si usa il Merge Sort)*.
-- **È possibile implementare una lista con un array?**
-  Sì (es. con dimensione massima fissa o indici), ma inserimenti e cancellazioni in mezzo diventano scomodi e costosi ($O(n)$ per gli spostamenti).
-- **Cosa significa complessità $O(n)$?**
-  Che il numero di passi cresce al più linearmente al crescere della dimensione $n$ dell'input.
-- **Che cos'è O-grande?**
-  La notazione asintotica che descrive un limite superiore alla crescita di una funzione (numero di operazioni) per $n \to \infty$, a meno di costanti moltiplicative.
+**42. Passaggio di parametri da riga di comando al `main` (`argc` e `argv`)**
+La funzione `main` viene invocata dal sistema operativo all'avvio del programma e può ricevere argomenti da riga di comando mediante la firma:
+```c
+int main(int argc, char *argv[])
+```
+* **`argc`** (*argument count*): numero intero di argomenti passati (sempre $\ge 1$, perché include il nome dell'eseguibile).
+* **`argv`** (*argument vector*): array di puntatori a stringa (`char *`), dove `argv[0]` è il nome/percorso con cui è stato lanciato il programma, `argv[1] .. argv[argc - 1]` sono gli argomenti testuali inseriti dall'utente e `argv[argc]` è garantito `NULL`.
 
-### Persona 17
+**43. Cicli `for` vs `while`, cicli infiniti, `break` e `continue`**
+* **`for` vs `while`:** il ciclo `for` è preferibile quando inizializzazione, condizione e passo di aggiornamento sono ben definiti (es. numero noto di iterazioni o scorrimento con indice); il `while` quando si verifica semplicemente una condizione di permanenza senza una struttura fissa di incremento.
+* **Ciclo infinito:** si scrive `while (1) { ... }` con il `while`, oppure `for (;;) { ... }` omettendo tutte e tre le espressioni del `for`.
+* **`break`:** termina immediatamente il ciclo (o lo `switch`) più interno in cui si trova, passando all'istruzione successiva al ciclo.
+* **`continue`:** interrompe solo l'iterazione corrente del ciclo e salta direttamente all'iterazione successiva (eseguendo prima lo step di aggiornamento nel caso del `for`).
 
-- **Counting Sort?**
-  Algoritmo di ordinamento non basato su confronti con complessità $O(n + k)$.
-  - **Svantaggio?** Necessita di array di supporto (non *in-place*), quindi pesa in memoria soprattutto se l'intervallo $k$ è grande.
-- **Dichiarare un nuovo tipo in C?**
-  Tramite `typedef`.
-  - **Dove viene soprattutto utilizzato?** Nelle `struct` (e puntatori a `struct`) per evitare di ripetere ogni volta la parola chiave `struct`.
-- **Passaggio di parametri?**
-  In C avviene per valore; usando puntatori si può simulare il passaggio per riferimento.
-- **Cosa succede quando passiamo un puntatore?**
-  La funzione riceve l'indirizzo di memoria e, dereferenziandolo, può leggere o modificare direttamente la variabile originale del chiamante.
-- **Parametri attuali e formali?**
-  I **parametri formali** sono le variabili dichiarate tra parentesi nell'intestazione della funzione; i **parametri attuali** (o argomenti) sono i valori/espressioni passati tra parentesi nel punto di chiamata.
-- **Cosa succede se passo un array alla funzione?**
-  Si passa il puntatore al primo elemento dell'array (`&a[0]`).
-  - **Se non voglio modificare il contenuto o il puntatore?**
-    - *Nota (risposta mancante negli appunti originali):* Si usa `const` nella firma: `const int a[]` (o `const int *a`) impedisce di modificare gli elementi dell'array; `int * const a` impedisce di riassegnare il puntatore locale.
-
-### Persona 18
-
-- **Cos'è uno stack?**
-  È una struttura dati astratta con modalità **LIFO**, immaginabile come una pila di libri.
-- **Che cos'è una `union`?**
-  Una struttura i cui membri condividono lo stesso spazio di memoria e possono essere utilizzati solo uno alla volta.
-- **Cosa significa implementare una ricorsione con lo stack esplicito?**
-  Simulare le chiamate ricorsive della funzione in modo iterativo gestendo esplicitamente una struttura dati stack nel codice.
-- **Se ho una stringa di caratteri e voglio girarla al contrario, come faccio?**
-  Si usano due indici: uno parte dall'inizio (`i = 0`) e avanza, l'altro parte dalla fine prima del terminatore (`j = strlen(s) - 1`) e arretra; finché `i < j` si scambiano `s[i]` e `s[j]`.
+**44. Espressioni in C, valori vero/falso e `NULL`**
+* **Espressione in C:** qualunque combinazione sintatticamente valida di operandi (costanti, variabili, chiamate a funzione) e operatori che viene valutata producendo un valore (ed eventualmente effetti collaterali). L'espressione più semplice è una singola costante o variabile (es. `5`, `x`, oppure un incremento come `i++`).
+* **Valori vero e falso in C:** `0` rappresenta **falso**, mentre qualsiasi valore diverso da `0` (tipicamente `1`) rappresenta **vero**. Dallo standard C99 è disponibile anche `<stdbool.h>` con il tipo `bool` e le costanti `true` (`1`) e `false` (`0`).
+* **`NULL`:** è una macro standard (definita es. in `<stddef.h>` / `<stdlib.h>`) che rappresenta il **puntatore nullo**, ossia un puntatore che non fa riferimento ad alcuna locazione valida di memoria.
 
 ---
 
-<!-- Template per futuri contributi:
-## Appello <Mese Anno>
+<a id="domande-piu-quotate"></a>
+## Domande Più Quotate (Appello Gennaio 2021 — su 18 esami)
 
-### Persona 1
+Classifica degli argomenti e delle domande chieste più frequentemente dal **Prof. Daniel Riccio** nei 18 orali raccolti nel PDF originale, con il riferimento diretto al numero della domanda in questo documento:
 
-- **Domanda?**
-  Risposta.
--->
+### Top 1 — Presenti in 5–6 esami su 18 (Altissima probabilità)
+* **Puntatori, dereferenziazione, `void *` e casting** *(6/18 esami)* → Domande **#10**, **#11**, **#12**
+* **Allocazione dinamica (`malloc`, `calloc`, `free` ed errori tipici)** *(5/18 esami)* → Domande **#14**, **#15**, **#16**
+* **Coda (FIFO, costo $O(1)$, confronto con lista, conteggio elementi)** *(5/18 esami)* → Domande **#25**, **#26**
+* **Ricorsione, record di attivazione sullo stack e stack esplicito** *(5/18 esami)* → Domande **#1**, **#2**, **#3**, **#4**
+* **Strutture ricorsive e liste (cancellazione `S_L`/`D_L`, circolari, sentinella)** *(5/18 esami)* → Domande **#21**, **#27**, **#28**, **#29**
+* **Stringhe e caratteri (`'\0'`, `strcmp` ASCII, `char`/`unsigned char`, inversione)** *(5/18 esami)* → Domande **#39**, **#40**
+
+### Top 2 — Presenti in 3–4 esami su 18 (Molto frequenti)
+* **Stack (LIFO, implementazione su array e stack esplicito)** *(4/18 esami)* → Domande **#4**, **#24**
+* **Passaggio di parametri, array a funzioni, `const` e `argc`/`argv`** *(4/18 esami)* → Domande **#19**, **#38**, **#41**, **#42**
+* **Bubble Sort e ordinamento di liste** *(4/18 esami)* → Domande **#33**, **#34**
+* **Ricerca binaria (iterativa, ricorsiva, $O(\log_2 n)$, ordinamento preventivo)** *(3/18 esami)* → Domanda **#31**
+* **Counting Sort (funzionamento, $O(n + k)$, svantaggi in memoria)** *(3/18 esami)* → Domanda **#32**
+* **Sequenza di Fibonacci (ricorsiva, $O(2^n)$ e versione iterativa)** *(3/18 esami)* → Domanda **#6**
+* **Complessità di algoritmo, complessità del problema e $O$-grande** *(3/18 esami)* → Domande **#8**, **#9**
+
+### Altre Domande Ricorrenti — Presenti in 2 esami su 18
+* **Torre di Hanoi e complessità $O(2^n)$** → Domanda **#7**
+* **`sizeof` e dimensione di una `struct`** → Domanda **#22**
+* **`union`** → Domanda **#23**
+* **`typedef` (soprattutto con `struct`)** → Domanda **#35**
+* **Scope, `static` ed `extern`** → Domanda **#36**
+* **Costanti `const` e `#define`** → Domande **#37**, **#38**
+* **Cicli infiniti (`while` / `for`), `break` e `continue`** → Domanda **#43**
+
+<!-- Per aggiungere nuove domande in futuro, prosegui la numerazione da **45. ...** sopra il separatore `---` e aggiorna la sezione "Domande Più Quotate" se necessario. -->
