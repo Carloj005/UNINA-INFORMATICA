@@ -3,9 +3,9 @@
   "sourcePageUrl": "https://informatica.dieti.unina.it/index.php/it/servizi-per-gli-studenti/calendario-esami/calendario-esami-laurea-triennale",
   "pdfUrl": "https://informatica.dieti.unina.it/images/calendario-esami/2026-27/triennale-1-26-27.pdf",
   "sessionTitle": "Calendario Esami Laurea Triennale - Sessione Invernale 2026-27",
-  "pdfModifiedAt": "23/11/2026",
-  "totalEntries": 95,
-  "totalDates": 229,
+  "pdfModifiedAt": "09/12/2026",
+  "totalEntries": 88,
+  "totalDates": 236,
   "months": [
     {
       "key": "2026-11",
@@ -17,37 +17,31 @@
       "key": "2026-12",
       "label": "Dicembre 2026",
       "shortLabel": "Dic 2026",
-      "count": 10
+      "count": 12
     },
     {
       "key": "2027-01",
       "label": "Gennaio 2027",
       "shortLabel": "Gen 2027",
-      "count": 65
+      "count": 67
     },
     {
       "key": "2027-02",
       "label": "Febbraio 2027",
       "shortLabel": "Feb 2027",
-      "count": 65
+      "count": 67
     },
     {
       "key": "2027-03",
       "label": "Marzo 2027",
       "shortLabel": "Mar 2027",
-      "count": 62
-    },
-    {
-      "key": "2027-04",
-      "label": "Aprile 2027",
-      "shortLabel": "Apr 2027",
-      "count": 2
+      "count": 64
     },
     {
       "key": "2027-05",
       "label": "Maggio 2027",
       "shortLabel": "Mag 2027",
-      "count": 8
+      "count": 9
     },
     {
       "key": "2027-06",
@@ -79,9 +73,9 @@
           "weekLabel": "18-22 gen."
         },
         {
-          "iso": "2027-02-08",
-          "display": "08/02/2027",
-          "day": 8,
+          "iso": "2027-02-10",
+          "display": "10/02/2027",
+          "day": 10,
           "month": 2,
           "year": 2027,
           "monthKey": "2027-02",
@@ -203,7 +197,35 @@
       "prof": "Luigi Sauro",
       "email": "luigi.sauro@unina.it",
       "channel": "FG1 (A-DE)",
-      "dates": [],
+      "dates": [
+        {
+          "iso": "2027-01-21",
+          "display": "21/01/2027",
+          "day": 21,
+          "month": 1,
+          "year": 2027,
+          "monthKey": "2027-01",
+          "weekLabel": "18-22 gen."
+        },
+        {
+          "iso": "2027-02-16",
+          "display": "16/02/2027",
+          "day": 16,
+          "month": 2,
+          "year": 2027,
+          "monthKey": "2027-02",
+          "weekLabel": "15-19 feb."
+        },
+        {
+          "iso": "2027-03-09",
+          "display": "09/03/2027",
+          "day": 9,
+          "month": 3,
+          "year": 2027,
+          "monthKey": "2027-03",
+          "weekLabel": "8-12 mar."
+        }
+      ],
       "note": ""
     },
     {
@@ -279,9 +301,9 @@
           "weekLabel": "11-15 gen."
         },
         {
-          "iso": "2027-02-09",
-          "display": "09/02/2027",
-          "day": 9,
+          "iso": "2027-02-10",
+          "display": "10/02/2027",
+          "day": 10,
           "month": 2,
           "year": 2027,
           "monthKey": "2027-02",
@@ -812,15 +834,6 @@
           "weekLabel": "8-12 mar."
         },
         {
-          "iso": "2027-04-14",
-          "display": "14/04/2027",
-          "day": 14,
-          "month": 4,
-          "year": 2027,
-          "monthKey": "2027-04",
-          "weekLabel": "12-16 apr."
-        },
-        {
           "iso": "2027-05-12",
           "display": "12/05/2027",
           "day": 12,
@@ -890,15 +903,6 @@
           "weekLabel": "8-12 mar."
         },
         {
-          "iso": "2027-04-14",
-          "display": "14/04/2027",
-          "day": 14,
-          "month": 4,
-          "year": 2027,
-          "monthKey": "2027-04",
-          "weekLabel": "12-16 apr."
-        },
-        {
           "iso": "2027-05-12",
           "display": "12/05/2027",
           "day": 12,
@@ -960,24 +964,52 @@
       "course": "Analisi matematica I",
       "repoCourse": "Analisi Matematica 1",
       "aliases": "analisi 1 am1 analisi1",
-      "prof": "Roberto Alicandro",
-      "email": "roberto.alicandro@unina.it",
-      "channel": "FG1 (A-DE)",
+      "prof": "",
+      "email": "",
+      "channel": "",
       "dates": [],
-      "note": ""
+      "note": "Mutua docenti e date da Analisi"
     },
     {
       "id": "cal-21",
       "yearGroup": "Primo Anno",
       "semester": "1° / 2°",
       "regolamento": "Vecchio Regolamento",
-      "course": "Analisi matematica I",
-      "repoCourse": "Analisi Matematica 1",
-      "aliases": "analisi 1 am1 analisi1",
-      "prof": "Daniele Castorina",
-      "email": "daniele.castorina@unina.it",
-      "channel": "FG2 (DF-M)",
-      "dates": [],
+      "course": "Algebra (9 cfu)",
+      "repoCourse": "",
+      "aliases": "",
+      "prof": "Mutua docenti e date da Algebra",
+      "email": "",
+      "channel": "",
+      "dates": [
+        {
+          "iso": "2026-11-03",
+          "display": "03/11/2026",
+          "day": 3,
+          "month": 11,
+          "year": 2026,
+          "monthKey": "2026-11",
+          "weekLabel": "2-6 nov."
+        },
+        {
+          "iso": "2027-01-07",
+          "display": "07/01/2027",
+          "day": 7,
+          "month": 1,
+          "year": 2027,
+          "monthKey": "2027-01",
+          "weekLabel": "4-8 gen."
+        },
+        {
+          "iso": "2027-02-02",
+          "display": "02/02/2027",
+          "day": 2,
+          "month": 2,
+          "year": 2027,
+          "monthKey": "2027-02",
+          "weekLabel": "1-5 feb."
+        }
+      ],
       "note": ""
     },
     {
@@ -985,39 +1017,39 @@
       "yearGroup": "Primo Anno",
       "semester": "1° / 2°",
       "regolamento": "Vecchio Regolamento",
-      "course": "Analisi matematica I",
-      "repoCourse": "Analisi Matematica 1",
-      "aliases": "analisi 1 am1 analisi1",
-      "prof": "Annamaria Barbagallo",
-      "email": "annamaria.barbagallo@unina.it",
-      "channel": "FG3 (N-Z)",
+      "course": "Algebra (9 cfu)",
+      "repoCourse": "",
+      "aliases": "",
+      "prof": "nuovo regolamento (vedi date in",
+      "email": "",
+      "channel": "",
       "dates": [
         {
-          "iso": "2027-01-13",
-          "display": "13/01/2027",
-          "day": 13,
+          "iso": "2026-11-03",
+          "display": "03/11/2026",
+          "day": 3,
+          "month": 11,
+          "year": 2026,
+          "monthKey": "2026-11",
+          "weekLabel": "2-6 nov."
+        },
+        {
+          "iso": "2027-01-07",
+          "display": "07/01/2027",
+          "day": 7,
           "month": 1,
           "year": 2027,
           "monthKey": "2027-01",
-          "weekLabel": "11-15 gen."
+          "weekLabel": "4-8 gen."
         },
         {
-          "iso": "2027-02-11",
-          "display": "11/02/2027",
-          "day": 11,
+          "iso": "2027-02-02",
+          "display": "02/02/2027",
+          "day": 2,
           "month": 2,
           "year": 2027,
           "monthKey": "2027-02",
-          "weekLabel": "8-12 feb."
-        },
-        {
-          "iso": "2027-03-11",
-          "display": "11/03/2027",
-          "day": 11,
-          "month": 3,
-          "year": 2027,
-          "monthKey": "2027-03",
-          "weekLabel": "8-12 mar."
+          "weekLabel": "1-5 feb."
         }
       ],
       "note": ""
@@ -1030,9 +1062,9 @@
       "course": "Algebra (9 cfu)",
       "repoCourse": "",
       "aliases": "",
-      "prof": "Maria Rosaria Celentani",
-      "email": "mariarosaria.celentani@unina.it",
-      "channel": "FG1 (A-DE)",
+      "prof": "tabella precedente)",
+      "email": "",
+      "channel": "",
       "dates": [
         {
           "iso": "2026-11-03",
@@ -1069,41 +1101,13 @@
       "yearGroup": "Primo Anno",
       "semester": "1° / 2°",
       "regolamento": "Vecchio Regolamento",
-      "course": "Algebra (9 cfu)",
-      "repoCourse": "",
-      "aliases": "",
-      "prof": "Giovanni Cutolo",
-      "email": "giovanni.cutolo@unina.it",
-      "channel": "FG2 (DF-M)",
-      "dates": [
-        {
-          "iso": "2026-11-03",
-          "display": "03/11/2026",
-          "day": 3,
-          "month": 11,
-          "year": 2026,
-          "monthKey": "2026-11",
-          "weekLabel": "2-6 nov."
-        },
-        {
-          "iso": "2027-01-07",
-          "display": "07/01/2027",
-          "day": 7,
-          "month": 1,
-          "year": 2027,
-          "monthKey": "2027-01",
-          "weekLabel": "4-8 gen."
-        },
-        {
-          "iso": "2027-02-02",
-          "display": "02/02/2027",
-          "day": 2,
-          "month": 2,
-          "year": 2027,
-          "monthKey": "2027-02",
-          "weekLabel": "1-5 feb."
-        }
-      ],
+      "course": "Programmazione",
+      "repoCourse": "Programmazione 1",
+      "aliases": "prog 1 prog1 pr1 programmazione",
+      "prof": "(vedi date in tabella precedente)",
+      "email": "",
+      "channel": "",
+      "dates": [],
       "note": ""
     },
     {
@@ -1111,143 +1115,31 @@
       "yearGroup": "Primo Anno",
       "semester": "1° / 2°",
       "regolamento": "Vecchio Regolamento",
-      "course": "Algebra (9 cfu)",
-      "repoCourse": "",
-      "aliases": "",
-      "prof": "Mattia Brescia / Ulderico Dardano",
-      "email": "mattia.brescia@unina.it",
-      "channel": "FG3 (N-Z)",
-      "dates": [
-        {
-          "iso": "2026-11-03",
-          "display": "03/11/2026",
-          "day": 3,
-          "month": 11,
-          "year": 2026,
-          "monthKey": "2026-11",
-          "weekLabel": "2-6 nov."
-        },
-        {
-          "iso": "2027-01-07",
-          "display": "07/01/2027",
-          "day": 7,
-          "month": 1,
-          "year": 2027,
-          "monthKey": "2027-01",
-          "weekLabel": "4-8 gen."
-        },
-        {
-          "iso": "2027-02-02",
-          "display": "02/02/2027",
-          "day": 2,
-          "month": 2,
-          "year": 2027,
-          "monthKey": "2027-02",
-          "weekLabel": "1-5 feb."
-        }
-      ],
-      "note": ""
+      "course": "Architettura degli elaboratori I",
+      "repoCourse": "Architettura degli Elaboratori",
+      "aliases": "ade ade1 architettura elaboratori",
+      "prof": "",
+      "email": "",
+      "channel": "",
+      "dates": [],
+      "note": "Mutua docenti e date da Architettura degli elaboratori I nuovo regolamento"
     },
     {
       "id": "cal-26",
       "yearGroup": "Primo Anno",
       "semester": "1° / 2°",
       "regolamento": "Vecchio Regolamento",
-      "course": "Programmazione",
-      "repoCourse": "Programmazione 1",
-      "aliases": "prog 1 prog1 pr1 programmazione",
-      "prof": "(vedi tabella precedente)",
+      "course": "Geometria",
+      "repoCourse": "Geometria",
+      "aliases": "geom",
+      "prof": "",
       "email": "",
       "channel": "",
       "dates": [],
-      "note": ""
+      "note": "Mutua docenti e date da Geometria"
     },
     {
       "id": "cal-27",
-      "yearGroup": "Primo Anno",
-      "semester": "1° / 2°",
-      "regolamento": "Vecchio Regolamento",
-      "course": "Architettura degli elaboratori I",
-      "repoCourse": "Architettura degli Elaboratori",
-      "aliases": "ade ade1 architettura elaboratori",
-      "prof": "",
-      "email": "luigi.sauro@unina.it",
-      "channel": "FG1 (A-DE)",
-      "dates": [],
-      "note": ""
-    },
-    {
-      "id": "cal-28",
-      "yearGroup": "Primo Anno",
-      "semester": "1° / 2°",
-      "regolamento": "Vecchio Regolamento",
-      "course": "Architettura degli elaboratori I",
-      "repoCourse": "Architettura degli Elaboratori",
-      "aliases": "ade ade1 architettura elaboratori",
-      "prof": "",
-      "email": "silvia.rossi@unina.it",
-      "channel": "FG2 (DF-M)",
-      "dates": [],
-      "note": ""
-    },
-    {
-      "id": "cal-29",
-      "yearGroup": "Primo Anno",
-      "semester": "1° / 2°",
-      "regolamento": "Vecchio Regolamento",
-      "course": "Architettura degli elaboratori I",
-      "repoCourse": "Architettura degli Elaboratori",
-      "aliases": "ade ade1 architettura elaboratori",
-      "prof": "",
-      "email": "roberto.prevete@unina.it",
-      "channel": "FG3 (N-Z)",
-      "dates": [],
-      "note": ""
-    },
-    {
-      "id": "cal-30",
-      "yearGroup": "Primo Anno",
-      "semester": "1° / 2°",
-      "regolamento": "Vecchio Regolamento",
-      "course": "Geometria",
-      "repoCourse": "Geometria",
-      "aliases": "geom",
-      "prof": "",
-      "email": "marco.trombetti@unina.it",
-      "channel": "FG1 (A-DE)",
-      "dates": [],
-      "note": ""
-    },
-    {
-      "id": "cal-31",
-      "yearGroup": "Primo Anno",
-      "semester": "1° / 2°",
-      "regolamento": "Vecchio Regolamento",
-      "course": "Geometria",
-      "repoCourse": "Geometria",
-      "aliases": "geom",
-      "prof": "",
-      "email": "francesca.cioffi@unina.it",
-      "channel": "FG2 (DF-M)",
-      "dates": [],
-      "note": ""
-    },
-    {
-      "id": "cal-32",
-      "yearGroup": "Primo Anno",
-      "semester": "1° / 2°",
-      "regolamento": "Vecchio Regolamento",
-      "course": "Geometria",
-      "repoCourse": "Geometria",
-      "aliases": "geom",
-      "prof": "",
-      "email": "roberto.pirisi@unina.it",
-      "channel": "FG3 (N-Z)",
-      "dates": [],
-      "note": ""
-    },
-    {
-      "id": "cal-33",
       "yearGroup": "Primo Anno",
       "semester": "1° / 2°",
       "regolamento": "Vecchio Regolamento",
@@ -1258,52 +1150,38 @@
       "email": "",
       "channel": "",
       "dates": [],
-      "note": "Serve nomina nuova commissione"
+      "note": "Mutua docenti e date da Fisica"
     },
     {
-      "id": "cal-34",
+      "id": "cal-28",
       "yearGroup": "Primo Anno",
       "semester": "1° / 2°",
       "regolamento": "Vecchio Regolamento",
-      "course": "Laboratorio di programmazione (Bozzelli)",
+      "course": "Laboratorio di programmazione (A-Z)",
+      "repoCourse": "",
+      "aliases": "",
+      "prof": "canali (vedi date in tabella II anno)",
+      "email": "",
+      "channel": "",
+      "dates": [],
+      "note": ""
+    },
+    {
+      "id": "cal-29",
+      "yearGroup": "Primo Anno",
+      "semester": "1° / 2°",
+      "regolamento": "Vecchio Regolamento",
+      "course": "Laboratorio di programmazione (A-Z)",
       "repoCourse": "",
       "aliases": "",
       "prof": "",
       "email": "",
-      "channel": "FG1 (A-DE)",
+      "channel": "",
       "dates": [],
       "note": ""
     },
     {
-      "id": "cal-35",
-      "yearGroup": "Primo Anno",
-      "semester": "1° / 2°",
-      "regolamento": "Vecchio Regolamento",
-      "course": "Laboratorio di programmazione (Origlia)",
-      "repoCourse": "",
-      "aliases": "",
-      "prof": "Serve nomina nuova commissione",
-      "email": "",
-      "channel": "FG2 (DF-M)",
-      "dates": [],
-      "note": ""
-    },
-    {
-      "id": "cal-36",
-      "yearGroup": "Primo Anno",
-      "semester": "1° / 2°",
-      "regolamento": "Vecchio Regolamento",
-      "course": "Laboratorio di programmazione (Apicella)",
-      "repoCourse": "",
-      "aliases": "",
-      "prof": "",
-      "email": "",
-      "channel": "FG3 (N-Z)",
-      "dates": [],
-      "note": ""
-    },
-    {
-      "id": "cal-37",
+      "id": "cal-30",
       "yearGroup": "Secondo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -1354,7 +1232,7 @@
       "note": ""
     },
     {
-      "id": "cal-38",
+      "id": "cal-31",
       "yearGroup": "Secondo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -1405,7 +1283,7 @@
       "note": ""
     },
     {
-      "id": "cal-39",
+      "id": "cal-32",
       "yearGroup": "Secondo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -1465,7 +1343,7 @@
       "note": ""
     },
     {
-      "id": "cal-40",
+      "id": "cal-33",
       "yearGroup": "Secondo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -1507,7 +1385,7 @@
       "note": ""
     },
     {
-      "id": "cal-41",
+      "id": "cal-34",
       "yearGroup": "Secondo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -1528,9 +1406,9 @@
           "weekLabel": "18-22 gen."
         },
         {
-          "iso": "2027-02-09",
-          "display": "09/02/2027",
-          "day": 9,
+          "iso": "2027-02-11",
+          "display": "11/02/2027",
+          "day": 11,
           "month": 2,
           "year": 2027,
           "monthKey": "2027-02",
@@ -1549,7 +1427,7 @@
       "note": ""
     },
     {
-      "id": "cal-42",
+      "id": "cal-35",
       "yearGroup": "Secondo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -1570,9 +1448,9 @@
           "weekLabel": "18-22 gen."
         },
         {
-          "iso": "2027-02-09",
-          "display": "09/02/2027",
-          "day": 9,
+          "iso": "2027-02-11",
+          "display": "11/02/2027",
+          "day": 11,
           "month": 2,
           "year": 2027,
           "monthKey": "2027-02",
@@ -1591,7 +1469,7 @@
       "note": ""
     },
     {
-      "id": "cal-43",
+      "id": "cal-36",
       "yearGroup": "Secondo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -1633,7 +1511,7 @@
       "note": ""
     },
     {
-      "id": "cal-44",
+      "id": "cal-37",
       "yearGroup": "Secondo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -1675,7 +1553,7 @@
       "note": ""
     },
     {
-      "id": "cal-45",
+      "id": "cal-38",
       "yearGroup": "Secondo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -1717,7 +1595,7 @@
       "note": ""
     },
     {
-      "id": "cal-46",
+      "id": "cal-39",
       "yearGroup": "Secondo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -1759,7 +1637,7 @@
       "note": ""
     },
     {
-      "id": "cal-47",
+      "id": "cal-40",
       "yearGroup": "Secondo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -1801,7 +1679,7 @@
       "note": ""
     },
     {
-      "id": "cal-48",
+      "id": "cal-41",
       "yearGroup": "Secondo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -1843,7 +1721,7 @@
       "note": ""
     },
     {
-      "id": "cal-49",
+      "id": "cal-42",
       "yearGroup": "Secondo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -1903,7 +1781,7 @@
       "note": ""
     },
     {
-      "id": "cal-50",
+      "id": "cal-43",
       "yearGroup": "Secondo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -1917,7 +1795,7 @@
       "note": ""
     },
     {
-      "id": "cal-51",
+      "id": "cal-44",
       "yearGroup": "Secondo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -1977,7 +1855,7 @@
       "note": ""
     },
     {
-      "id": "cal-52",
+      "id": "cal-45",
       "yearGroup": "Secondo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -1998,13 +1876,13 @@
           "weekLabel": "11-15 gen."
         },
         {
-          "iso": "2027-02-08",
-          "display": "08/02/2027",
-          "day": 8,
+          "iso": "2027-02-15",
+          "display": "15/02/2027",
+          "day": 15,
           "month": 2,
           "year": 2027,
           "monthKey": "2027-02",
-          "weekLabel": "8-12 feb."
+          "weekLabel": "15-19 feb."
         },
         {
           "iso": "2027-03-01",
@@ -2019,7 +1897,7 @@
       "note": ""
     },
     {
-      "id": "cal-53",
+      "id": "cal-46",
       "yearGroup": "Secondo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -2040,13 +1918,13 @@
           "weekLabel": "11-15 gen."
         },
         {
-          "iso": "2027-02-08",
-          "display": "08/02/2027",
-          "day": 8,
+          "iso": "2027-02-15",
+          "display": "15/02/2027",
+          "day": 15,
           "month": 2,
           "year": 2027,
           "monthKey": "2027-02",
-          "weekLabel": "8-12 feb."
+          "weekLabel": "15-19 feb."
         },
         {
           "iso": "2027-03-01",
@@ -2061,7 +1939,7 @@
       "note": ""
     },
     {
-      "id": "cal-54",
+      "id": "cal-47",
       "yearGroup": "Secondo Anno",
       "semester": "2°",
       "regolamento": "Vecchio Regolamento",
@@ -2082,13 +1960,13 @@
           "weekLabel": "11-15 gen."
         },
         {
-          "iso": "2027-02-08",
-          "display": "08/02/2027",
-          "day": 8,
+          "iso": "2027-02-15",
+          "display": "15/02/2027",
+          "day": 15,
           "month": 2,
           "year": 2027,
           "monthKey": "2027-02",
-          "weekLabel": "8-12 feb."
+          "weekLabel": "15-19 feb."
         },
         {
           "iso": "2027-03-01",
@@ -2103,7 +1981,7 @@
       "note": ""
     },
     {
-      "id": "cal-55",
+      "id": "cal-48",
       "yearGroup": "Secondo Anno",
       "semester": "2°",
       "regolamento": "Vecchio Regolamento",
@@ -2117,7 +1995,7 @@
       "note": "contattare il docente"
     },
     {
-      "id": "cal-56",
+      "id": "cal-49",
       "yearGroup": "Secondo Anno",
       "semester": "1°",
       "regolamento": "Vecchio Regolamento",
@@ -2159,7 +2037,7 @@
       "note": ""
     },
     {
-      "id": "cal-57",
+      "id": "cal-50",
       "yearGroup": "Secondo Anno",
       "semester": "1°",
       "regolamento": "Vecchio Regolamento",
@@ -2201,7 +2079,7 @@
       "note": ""
     },
     {
-      "id": "cal-58",
+      "id": "cal-51",
       "yearGroup": "Secondo Anno",
       "semester": "1°",
       "regolamento": "Vecchio Regolamento",
@@ -2215,7 +2093,7 @@
       "note": "contattare il docente"
     },
     {
-      "id": "cal-59",
+      "id": "cal-52",
       "yearGroup": "Secondo Anno",
       "semester": "1°",
       "regolamento": "Vecchio Regolamento",
@@ -2225,11 +2103,57 @@
       "prof": "Porfirio Tramontana",
       "email": "porfirio.tramontana@unina.it",
       "channel": "FG2",
-      "dates": [],
+      "dates": [
+        {
+          "iso": "2026-12-17",
+          "display": "17/12/2026",
+          "day": 17,
+          "month": 12,
+          "year": 2026,
+          "monthKey": "2026-12",
+          "weekLabel": "14-18 dic."
+        },
+        {
+          "iso": "2027-01-18",
+          "display": "18/01/2027",
+          "day": 18,
+          "month": 1,
+          "year": 2027,
+          "monthKey": "2027-01",
+          "weekLabel": "18-22 gen."
+        },
+        {
+          "iso": "2027-02-22",
+          "display": "22/02/2027",
+          "day": 22,
+          "month": 2,
+          "year": 2027,
+          "monthKey": "2027-02",
+          "weekLabel": "22-26 feb."
+        },
+        {
+          "iso": "2027-03-15",
+          "display": "15/03/2027",
+          "day": 15,
+          "month": 3,
+          "year": 2027,
+          "monthKey": "2027-03",
+          "weekLabel": "15-19 mar."
+        },
+        {
+          "iso": "2027-05-03",
+          "display": "03/05/2027",
+          "day": 3,
+          "month": 5,
+          "year": 2027,
+          "monthKey": "2027-05",
+          "weekLabel": "3-7 mag."
+        }
+      ],
       "note": ""
     },
     {
-      "id": "cal-60",
+      "id": "cal-53",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -2271,7 +2195,7 @@
       "note": ""
     },
     {
-      "id": "cal-61",
+      "id": "cal-54",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -2313,7 +2237,7 @@
       "note": ""
     },
     {
-      "id": "cal-62",
+      "id": "cal-55",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -2355,7 +2279,7 @@
       "note": ""
     },
     {
-      "id": "cal-63",
+      "id": "cal-56",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -2415,7 +2339,7 @@
       "note": ""
     },
     {
-      "id": "cal-64",
+      "id": "cal-57",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -2457,7 +2381,7 @@
       "note": ""
     },
     {
-      "id": "cal-65",
+      "id": "cal-58",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Nuovo Regolamento",
@@ -2499,7 +2423,7 @@
       "note": ""
     },
     {
-      "id": "cal-66",
+      "id": "cal-59",
       "yearGroup": "Terzo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -2513,7 +2437,7 @@
       "note": ""
     },
     {
-      "id": "cal-67",
+      "id": "cal-60",
       "yearGroup": "Terzo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -2527,7 +2451,7 @@
       "note": ""
     },
     {
-      "id": "cal-68",
+      "id": "cal-61",
       "yearGroup": "Terzo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -2569,7 +2493,7 @@
       "note": ""
     },
     {
-      "id": "cal-69",
+      "id": "cal-62",
       "yearGroup": "Terzo Anno",
       "semester": "2°",
       "regolamento": "Nuovo Regolamento",
@@ -2583,7 +2507,7 @@
       "note": ""
     },
     {
-      "id": "cal-70",
+      "id": "cal-63",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Vecchio Regolamento",
@@ -2604,13 +2528,13 @@
           "weekLabel": "4-8 gen."
         },
         {
-          "iso": "2027-02-08",
-          "display": "08/02/2027",
-          "day": 8,
+          "iso": "2027-02-24",
+          "display": "24/02/2027",
+          "day": 24,
           "month": 2,
           "year": 2027,
           "monthKey": "2027-02",
-          "weekLabel": "8-12 feb."
+          "weekLabel": "22-26 feb."
         },
         {
           "iso": "2027-03-11",
@@ -2625,7 +2549,7 @@
       "note": ""
     },
     {
-      "id": "cal-71",
+      "id": "cal-64",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Vecchio Regolamento",
@@ -2667,7 +2591,7 @@
       "note": ""
     },
     {
-      "id": "cal-72",
+      "id": "cal-65",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Vecchio Regolamento",
@@ -2718,7 +2642,7 @@
       "note": ""
     },
     {
-      "id": "cal-73",
+      "id": "cal-66",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Vecchio Regolamento",
@@ -2760,7 +2684,7 @@
       "note": ""
     },
     {
-      "id": "cal-74",
+      "id": "cal-67",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Vecchio Regolamento",
@@ -2802,7 +2726,7 @@
       "note": ""
     },
     {
-      "id": "cal-75",
+      "id": "cal-68",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Vecchio Regolamento",
@@ -2844,7 +2768,7 @@
       "note": ""
     },
     {
-      "id": "cal-76",
+      "id": "cal-69",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Vecchio Regolamento",
@@ -2904,7 +2828,7 @@
       "note": ""
     },
     {
-      "id": "cal-77",
+      "id": "cal-70",
       "yearGroup": "Terzo Anno",
       "semester": "1°",
       "regolamento": "Vecchio Regolamento",
@@ -2964,7 +2888,7 @@
       "note": ""
     },
     {
-      "id": "cal-78",
+      "id": "cal-71",
       "yearGroup": "Terzo Anno",
       "semester": "2°",
       "regolamento": "Vecchio Regolamento",
@@ -3006,7 +2930,7 @@
       "note": ""
     },
     {
-      "id": "cal-79",
+      "id": "cal-72",
       "yearGroup": "Terzo Anno",
       "semester": "2°",
       "regolamento": "Vecchio Regolamento",
@@ -3016,11 +2940,48 @@
       "prof": "Davide Mattera",
       "email": "davide.mattera@unina.it",
       "channel": "A-Z",
-      "dates": [],
+      "dates": [
+        {
+          "iso": "2026-12-11",
+          "display": "11/12/2026",
+          "day": 11,
+          "month": 12,
+          "year": 2026,
+          "monthKey": "2026-12",
+          "weekLabel": "7-11 dic."
+        },
+        {
+          "iso": "2027-01-11",
+          "display": "11/01/2027",
+          "day": 11,
+          "month": 1,
+          "year": 2027,
+          "monthKey": "2027-01",
+          "weekLabel": "11-15 gen."
+        },
+        {
+          "iso": "2027-02-02",
+          "display": "02/02/2027",
+          "day": 2,
+          "month": 2,
+          "year": 2027,
+          "monthKey": "2027-02",
+          "weekLabel": "1-5 feb."
+        },
+        {
+          "iso": "2027-03-08",
+          "display": "08/03/2027",
+          "day": 8,
+          "month": 3,
+          "year": 2027,
+          "monthKey": "2027-03",
+          "weekLabel": "8-12 mar."
+        }
+      ],
       "note": ""
     },
     {
-      "id": "cal-80",
+      "id": "cal-73",
       "yearGroup": "Terzo Anno",
       "semester": "2°",
       "regolamento": "Vecchio Regolamento",
@@ -3034,7 +2995,7 @@
       "note": "FARE RIFERIMENTO ALLE DATE DI TECNOLOGIE WEB (NUOVO REGOLAMENTO)"
     },
     {
-      "id": "cal-81",
+      "id": "cal-74",
       "yearGroup": "Terzo Anno",
       "semester": "1° / 2°",
       "regolamento": "Vecchio Regolamento",
@@ -3055,10 +3016,10 @@
           "weekLabel": "9-13 nov."
         }
       ],
-      "note": "nov. limite esami"
+      "note": "nov. limite esami Stop sistema di verbalizzazione (Aprile 2027)"
     },
     {
-      "id": "cal-82",
+      "id": "cal-75",
       "yearGroup": "Esami a Scelta",
       "semester": "1°",
       "regolamento": "Esami a Scelta",
@@ -3070,22 +3031,22 @@
       "channel": "FG A-Z",
       "dates": [
         {
-          "iso": "2027-01-11",
-          "display": "11/01/2027",
-          "day": 11,
+          "iso": "2027-01-20",
+          "display": "20/01/2027",
+          "day": 20,
           "month": 1,
           "year": 2027,
           "monthKey": "2027-01",
-          "weekLabel": "11-15 gen."
+          "weekLabel": "18-22 gen."
         },
         {
-          "iso": "2027-02-08",
-          "display": "08/02/2027",
-          "day": 8,
+          "iso": "2027-02-15",
+          "display": "15/02/2027",
+          "day": 15,
           "month": 2,
           "year": 2027,
           "monthKey": "2027-02",
-          "weekLabel": "8-12 feb."
+          "weekLabel": "15-19 feb."
         },
         {
           "iso": "2027-03-08",
@@ -3100,7 +3061,7 @@
       "note": ""
     },
     {
-      "id": "cal-83",
+      "id": "cal-76",
       "yearGroup": "Esami a Scelta",
       "semester": "1°",
       "regolamento": "Esami a Scelta",
@@ -3114,7 +3075,7 @@
       "note": "Consultare il calendario di Laurea Magistrale"
     },
     {
-      "id": "cal-84",
+      "id": "cal-77",
       "yearGroup": "Esami a Scelta",
       "semester": "1°",
       "regolamento": "Esami a Scelta",
@@ -3128,7 +3089,7 @@
       "note": "Consultare il calendario di Laurea Magistrale"
     },
     {
-      "id": "cal-85",
+      "id": "cal-78",
       "yearGroup": "Esami a Scelta",
       "semester": "1°",
       "regolamento": "Esami a Scelta",
@@ -3170,7 +3131,7 @@
       "note": ""
     },
     {
-      "id": "cal-86",
+      "id": "cal-79",
       "yearGroup": "Esami a Scelta",
       "semester": "1°",
       "regolamento": "Esami a Scelta",
@@ -3184,7 +3145,7 @@
       "note": "Consultare il calendario di Laurea Magistrale"
     },
     {
-      "id": "cal-87",
+      "id": "cal-80",
       "yearGroup": "Esami a Scelta",
       "semester": "1° / 2°",
       "regolamento": "Esami a Scelta",
@@ -3198,7 +3159,7 @@
       "note": "Consultare il calendario di Laurea Magistrale"
     },
     {
-      "id": "cal-88",
+      "id": "cal-81",
       "yearGroup": "Esami a Scelta",
       "semester": "2°",
       "regolamento": "Esami a Scelta",
@@ -3240,7 +3201,7 @@
       "note": ""
     },
     {
-      "id": "cal-89",
+      "id": "cal-82",
       "yearGroup": "Esami a Scelta",
       "semester": "2°",
       "regolamento": "Esami a Scelta",
@@ -3261,9 +3222,9 @@
           "weekLabel": "11-15 gen."
         },
         {
-          "iso": "2027-02-08",
-          "display": "08/02/2027",
-          "day": 8,
+          "iso": "2027-02-10",
+          "display": "10/02/2027",
+          "day": 10,
           "month": 2,
           "year": 2027,
           "monthKey": "2027-02",
@@ -3282,7 +3243,7 @@
       "note": ""
     },
     {
-      "id": "cal-90",
+      "id": "cal-83",
       "yearGroup": "Esami a Scelta",
       "semester": "2°",
       "regolamento": "Esami a Scelta",
@@ -3324,7 +3285,7 @@
       "note": ""
     },
     {
-      "id": "cal-91",
+      "id": "cal-84",
       "yearGroup": "Esami a Scelta",
       "semester": "2°",
       "regolamento": "Esami a Scelta",
@@ -3366,7 +3327,7 @@
       "note": ""
     },
     {
-      "id": "cal-92",
+      "id": "cal-85",
       "yearGroup": "Esami a Scelta",
       "semester": "2°",
       "regolamento": "Esami a Scelta",
@@ -3417,7 +3378,7 @@
       "note": ""
     },
     {
-      "id": "cal-93",
+      "id": "cal-86",
       "yearGroup": "Esami a Scelta",
       "semester": "2°",
       "regolamento": "Esami a Scelta",
@@ -3459,7 +3420,7 @@
       "note": ""
     },
     {
-      "id": "cal-94",
+      "id": "cal-87",
       "yearGroup": "Esami a Scelta",
       "semester": "2°",
       "regolamento": "Esami a Scelta",
@@ -3473,7 +3434,7 @@
       "note": "Verificare email docente sul PDF ufficiale DIETI"
     },
     {
-      "id": "cal-95",
+      "id": "cal-88",
       "yearGroup": "Esami a Scelta",
       "semester": "2°",
       "regolamento": "Esami a Scelta",
