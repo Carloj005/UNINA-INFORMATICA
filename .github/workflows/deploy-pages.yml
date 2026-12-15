@@ -106,7 +106,7 @@ jobs:
           curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/issues?state=open&per_page=30" \
             -o /tmp/community_issues.json || echo "[]" > /tmp/community_issues.json
-          curl -fsSL -H "Accept: application/vnd.github+json" \
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/Carloj005/UNINA-INFORMATICA-Android/releases/latest" \
             -o /tmp/app_release.json || echo "{}" > /tmp/app_release.json
 
