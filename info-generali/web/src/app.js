@@ -2328,6 +2328,7 @@
           <a class="btn" href="https://forms.gle/KFHXPqoKNj1LyCk67" target="_blank" rel="noopener">${penIcon} Valutazione qualità materiale</a>
           <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfvGQmwT_MQWKN01Ru08KnlvdL-S65TlTPMx-NLvd9kYmX_Xg/viewform" target="_blank" rel="noopener">${chatIcon} Raccolta domande esami orali</a>
           <a class="btn" href="https://t.me/+7HOZaOMbgSphNGM0" target="_blank" rel="noopener">${SVG_ICONS.send} Gruppi Telegram studenti</a>
+          <a class="btn" href="https://github.com/Carloj005/UNINA-INFORMATICA-Android/releases/latest" target="_blank" rel="noopener">${SVG_ICONS.download} App Android (Beta) — scarica e segnala bug</a>
         </div>
       </article>
       <article class="hub-card">
@@ -3351,7 +3352,8 @@
       { label: 'Invia traccia progetto', href: `${REPO_URL}/issues/new?template=traccia_progetto.yml`, icon: SVG_ICONS.code },
       { label: 'Segnala problema calendario', href: `${REPO_URL}/issues/new?template=problema_calendario.yml`, icon: SVG_ICONS.calendar },
       { label: `Orario lezioni ${acYr}`, href: `${REPO_URL}/raw/master/info-generali/Orario%20Lezioni%202026-2027.pdf`, icon: SVG_ICONS.download },
-      { label: 'Gruppi Telegram studenti', href: 'https://t.me/+7HOZaOMbgSphNGM0', icon: SVG_ICONS.send }
+      { label: 'Gruppi Telegram studenti', href: 'https://t.me/+7HOZaOMbgSphNGM0', icon: SVG_ICONS.send },
+      { label: 'App Android (Beta) — prova e segnala bug', href: 'https://github.com/Carloj005/UNINA-INFORMATICA-Android/releases/latest', icon: SVG_ICONS.download }
     ];
     grid.innerHTML = shortcuts.map((s) => `
       <a class="shortcut-card" href="${escapeHtml(s.href)}" target="_blank" rel="noopener">
