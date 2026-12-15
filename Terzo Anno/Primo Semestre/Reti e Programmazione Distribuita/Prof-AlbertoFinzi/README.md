@@ -24,5 +24,5 @@ Codice Teams 2026/2027: `rpmzm7k`
 
 ## 📚 Materiale Didattico
 
-* **[Slide Ufficiali](./slides/):** Slide del corso in lingua inglese (Lezioni 00-26, comprese Lezione 08 DNS 2 e Lezioni 09-13 Socket) e [versione tradotta in italiano](./slides/italiano/) in formato Marp Markdown e PDF.
-* **[Esercitazioni e Laboratorio Socket C](./esercizi/README.md):** Raccolta completa dei codici sorgente di laboratorio per programmazione socket in C (DNS/HTTP/WHOIS, TCP concorrente con fork, thread e select, UDP con timeout e broadcast/multicast), con guida per la preparazione agli esercizi d'esame e pacchetto [laboratorio-socket-c.zip](./esercizi/laboratorio-socket-c.zip).
+* **[Slide Ufficiali](./slides/):** Slide del corso in lingua inglese (Lezioni 00-30 2026/2027, comprese Lezione 08 DNS 2 e Lezioni 09-13 Socket, più Lezioni 24-26 2024-2025 su Switch/ARP/Sicurezza) e [versione tradotta in italiano](./slides/italiano/) in formato Marp Markdown e PDF.
+* **[Esercitazioni e Laboratorio Socket C](./esercizi/README.md):** Raccolta completa dei codici sorgente di laboratorio per programmazione socket in C (DNS/HTTP/WHOIS, TCP concorrente con fork, thread e select, UDP con timeout e broadcast/multicast), pacchetto [laboratorio-socket-c.zip](./esercizi/laboratorio-socket-c.zip) e [Esercitazione 01 su IPv4 Subnetting, Distance Vector e Data Link (Bit Stuffing, Parità 2D, Hamming, CRC)](./esercizi/Esercitazione%2001%20-%20Livello%20di%20Rete%20e%20Collegamento.pdf).

@@ -6,6 +6,8 @@ Questo pacchetto raccoglie e organizza i sorgenti completi delle sessioni di lab
 
 Per chi desidera scaricare l'intero archivio in un unico pacchetto compresso, è disponibile il file [laboratorio-socket-c.zip](./laboratorio-socket-c.zip).
 
+Per gli esercizi teorico-pratici scritti su IPv4 subnetting, algoritmo Distance Vector, bit stuffing, parità 2D, codici a blocchi/Hamming e CRC è inoltre disponibile [Esercitazione 01 - Livello di Rete e Collegamento.pdf](./Esercitazione%2001%20-%20Livello%20di%20Rete%20e%20Collegamento.pdf).
+
 ---
 
 ## 📂 Struttura delle Esercitazioni di Laboratorio
