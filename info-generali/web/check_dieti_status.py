@@ -32,6 +32,8 @@ CALENDAR_PAGE_URL = (
     "https://informatica.dieti.unina.it/index.php/it/servizi-per-gli-studenti/"
     "calendario-esami/calendario-esami-laurea-triennale"
 )
+SEGREPASS_URL = "https://www.segrepass.unina.it/"
+DOCENTI_URL = "https://www.docenti.unina.it/"
 DEFAULT_OUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dieti_status.json")
 USER_AGENT = "UNINA-INFORMATICA-StatusMonitor/1.0 (+https://carloj005.github.io/UNINA-INFORMATICA/)"
 SLOW_THRESHOLD_MS = 4000
@@ -246,6 +248,8 @@ def build_status_payload(timeout: float = 10.0, prev_file: str = "", prev_url: s
     checked_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     portal_res = probe_url(PORTAL_URL, timeout=timeout, retries=1)
     cal_res = probe_url(CALENDAR_PAGE_URL, timeout=timeout, retries=1)
+    segrepass_res = probe_url(SEGREPASS_URL, timeout=min(timeout, 8.0), retries=0)
+    docenti_res = probe_url(DOCENTI_URL, timeout=min(timeout, 8.0), retries=0)
 
     overall, label, summary = aggregate_status(portal_res, cal_res)
 
@@ -284,6 +288,20 @@ def build_status_payload(timeout: float = 10.0, prev_file: str = "", prev_url: s
                 "name": "Pagina Calendario Esami",
                 "url": CALENDAR_PAGE_URL,
                 **cal_res,
+            },
+        ],
+        "extraServices": [
+            {
+                "id": "segrepass",
+                "name": "Segrepass UNINA",
+                "url": SEGREPASS_URL,
+                **segrepass_res,
+            },
+            {
+                "id": "docenti",
+                "name": "Portale Docenti UNINA",
+                "url": DOCENTI_URL,
+                **docenti_res,
             },
         ],
         "history": history,

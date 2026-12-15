@@ -241,6 +241,42 @@ def main() -> int:
         if py_chk.returncode != 0:
             errors.append(f"[Status] Errore sintassi in check_dieti_status.py: {py_chk.stderr.strip()}")
 
+    # 8. Controlla endpoint statici stabili api/v1/ (contratto dati per App Android e client esterni)
+    api_v1_dir = os.path.join(out_dir, "api", "v1")
+    meta_path = os.path.join(api_v1_dir, "meta.json")
+    if not os.path.isfile(meta_path):
+        errors.append("[API v1] api/v1/meta.json non generato")
+    else:
+        try:
+            meta_obj = json.load(open(meta_path, encoding="utf-8"))
+            if meta_obj.get("schemaVersion") != 1:
+                errors.append(f"[API v1] schemaVersion inatteso: {meta_obj.get('schemaVersion')!r}")
+            for req_file in (
+                "catalog.json",
+                "calendar.json",
+                "schedule.json",
+                "campus_places.json",
+                "graduation_rules.json",
+                "community.json",
+                "app_release.json",
+            ):
+                p_api = os.path.join(api_v1_dir, req_file)
+                if not os.path.isfile(p_api):
+                    errors.append(f"[API v1] File mancante: api/v1/{req_file}")
+                else:
+                    json.load(open(p_api, encoding="utf-8"))
+            sched_obj = json.load(open(os.path.join(api_v1_dir, "schedule.json"), encoding="utf-8"))
+            if not sched_obj.get("entries"):
+                errors.append("[API v1] schedule.json privo di entries")
+            places_obj = json.load(open(os.path.join(api_v1_dir, "campus_places.json"), encoding="utf-8"))
+            if not places_obj.get("places"):
+                errors.append("[API v1] campus_places.json privo di places")
+            rules_obj = json.load(open(os.path.join(api_v1_dir, "graduation_rules.json"), encoding="utf-8"))
+            if int(rules_obj.get("totalCfuRequired", 0)) != 180:
+                errors.append("[API v1] graduation_rules.json totalCfuRequired != 180")
+        except Exception as exc:
+            errors.append(f"[API v1] Errore validazione api/v1/: {exc}")
+
     if errors:
         print(f"\n❌ VERIFICA PORTALE FALLITA con {len(errors)} errori:")
         for err in errors:

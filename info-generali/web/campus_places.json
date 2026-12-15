@@ -1,0 +1,43 @@
+{
+  "campuses": [
+    {
+      "id": "MSA",
+      "name": "Complesso Universitario Monte Sant'Angelo",
+      "address": "Via Cintia 21, 80126 Napoli NA",
+      "lat": 40.8388,
+      "lng": 14.1872,
+      "mapImageUrl": "https://carloj005.github.io/UNINA-INFORMATICA/assets/MappaMSA.webp"
+    },
+    {
+      "id": "Via Claudio",
+      "name": "Plesso Ingegneria Via Claudio (DIETI)",
+      "address": "Via Claudio 21, 80125 Napoli NA",
+      "lat": 40.8291,
+      "lng": 14.1931,
+      "mapImageUrl": "https://carloj005.github.io/UNINA-INFORMATICA/assets/MappaViaClaudio.webp"
+    }
+  ],
+  "places": [
+    {"id": "A5", "name": "Aula A5", "campus": "MSA", "building": "Centri Comuni / Edificio 1", "floor": "Piano Terra", "category": "Aula", "lat": 40.8391, "lng": 14.1871, "notes": "Aule A (1° e 2° anno Canale 1)"},
+    {"id": "A6", "name": "Aula A6", "campus": "MSA", "building": "Centri Comuni / Edificio 1", "floor": "Piano Terra", "category": "Aula", "lat": 40.8391, "lng": 14.1872, "notes": "Aule A (1° e 2° anno Canale 2)"},
+    {"id": "A7", "name": "Aula A7", "campus": "MSA", "building": "Centri Comuni / Edificio 1", "floor": "Piano Terra", "category": "Aula", "lat": 40.8392, "lng": 14.1873, "notes": "Aule A (1° anno Canale 3, 3° anno Canale 2)"},
+    {"id": "A8", "name": "Aula A8", "campus": "MSA", "building": "Centri Comuni / Edificio 1", "floor": "Piano Terra", "category": "Aula", "lat": 40.8392, "lng": 14.1874, "notes": "Aule A (2° anno e 3° anno Canale 2)"},
+    {"id": "T1", "name": "Aule T1 – T6", "campus": "MSA", "building": "Edificio 5A / Aule T", "floor": "Piano Terra", "category": "Aula", "lat": 40.8384, "lng": 14.1865, "notes": "Polo didattico Aule T (Matematica/Informatica)"},
+    {"id": "T7", "name": "Aula T7", "campus": "MSA", "building": "Edificio 5A / Aule T", "floor": "Piano Terra", "category": "Aula", "lat": 40.8384, "lng": 14.1866, "notes": "Utilizzata per Geometria e APSD (2° anno)"},
+    {"id": "C1", "name": "Aule C1 – C4", "campus": "MSA", "building": "Edificio 1 / Blocco C", "floor": "Piano Terra", "category": "Aula", "lat": 40.8393, "lng": 14.1876, "notes": "Aule didattiche Blocco C"},
+    {"id": "LAB-INFO", "name": "Laboratori Informatica", "campus": "MSA", "building": "Edificio 5A / 5B", "floor": "Piano 1", "category": "Laboratorio", "lat": 40.8383, "lng": 14.1862, "notes": "Laboratori didattici e prove pratiche al PC"},
+    {"id": "SEGR-MSA", "name": "Segreteria Studenti Scienze MM.FF.NN.", "campus": "MSA", "building": "Centri Comuni", "floor": "Piano Terra", "category": "Servizi", "lat": 40.8395, "lng": 14.1880, "notes": "Sportello immatricolazioni, piani di studio e carriere"},
+    {"id": "BIBLIO-MSA", "name": "Biblioteca di Area Scienze", "campus": "MSA", "building": "Edificio 5A / 5B", "floor": "Piano 1", "category": "Studio", "lat": 40.8381, "lng": 14.1863, "notes": "Sale studio silenziose e consultazione testi"},
+    {"id": "MENSA-MSA", "name": "Mensa Universitaria ADISURC", "campus": "MSA", "building": "Centri Comuni (lato parcheggio)", "floor": "Piano Terra", "category": "Servizi", "lat": 40.8398, "lng": 14.1886, "notes": "Ristorazione studenti convenzionata ADISURC"},
+    {"id": "BUS-MSA", "name": "Fermata Bus / Stazione Monte Sant'Angelo", "campus": "MSA", "building": "Ingresso Via Cintia", "floor": "Esterno", "category": "Trasporti", "lat": 40.8404, "lng": 14.1892, "notes": "Linee ANM 180, 618, C33, R6 e stazione Linea 7"},
+
+    {"id": "CL-T-2", "name": "Aula CL-T-2", "campus": "Via Claudio", "building": "Edificio 3 (Via Claudio)", "floor": "Piano Terra", "category": "Aula", "lat": 40.8291, "lng": 14.1931, "notes": "Piano Terra — Reti e Tecnologie Web (3° anno Canale 1)"},
+    {"id": "CL-T-C2A", "name": "Aula CL-T-C2A", "campus": "Via Claudio", "building": "Edificio 3 (Via Claudio)", "floor": "Piano Terra", "category": "Aula", "lat": 40.8290, "lng": 14.1930, "notes": "Piano Terra — Tecnologie Web e IngSw (3° anno Canale 1)"},
+    {"id": "CL-I-1", "name": "Aula CL-I-1", "campus": "Via Claudio", "building": "Edificio 3 (Via Claudio)", "floor": "1° Piano", "category": "Aula", "lat": 40.8292, "lng": 14.1932, "notes": "1° Piano — Reti e Tecnologie Web (3° anno Canale 1)"},
+    {"id": "CL-I-3", "name": "Aula CL-I-3", "campus": "Via Claudio", "building": "Edificio 3 (Via Claudio)", "floor": "1° Piano", "category": "Aula", "lat": 40.8292, "lng": 14.1933, "notes": "1° Piano — Reti (3° anno Canale 1)"},
+    {"id": "CL-II-1", "name": "Aula CL-II-1", "campus": "Via Claudio", "building": "Edificio 3 (Via Claudio)", "floor": "2° Piano", "category": "Aula", "lat": 40.8293, "lng": 14.1931, "notes": "2° Piano — Ingegneria del Software (3° anno Canale 1)"},
+    {"id": "CL-II-2", "name": "Aula CL-II-2", "campus": "Via Claudio", "building": "Edificio 3 (Via Claudio)", "floor": "2° Piano", "category": "Aula", "lat": 40.8293, "lng": 14.1932, "notes": "2° Piano — Ingegneria del Software (3° anno Canale 1)"},
+    {"id": "DIETI-OFFICE", "name": "Dipartimento DIETI (Via Claudio 21)", "campus": "Via Claudio", "building": "Edificio 3", "floor": "Piani 1–4", "category": "Servizi", "lat": 40.8290, "lng": 14.1933, "notes": "Uffici docenti Informatica e segreteria didattica DIETI"},
+    {"id": "MOSTRA-TRASP", "name": "Cumana Mostra / Metro L2 Campi Flegrei", "campus": "Via Claudio", "building": "Piazzale Tecchio / Via Claudio", "floor": "Esterno", "category": "Trasporti", "lat": 40.8256, "lng": 14.1920, "notes": "Collegamenti rapidi a 5–8 minuti a piedi da Via Claudio"}
+  ]
+}

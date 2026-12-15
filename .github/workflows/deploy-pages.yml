@@ -99,8 +99,24 @@ jobs:
             --prev-url "https://raw.githubusercontent.com/${{ github.repository }}/status-data/dieti_status.json" \
             || echo "Avviso: controllo stato DIETI non riuscito in fase di build."
 
+      - name: Raccogli feed Community (GitHub Issues) e Release App Android
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/issues?state=open&per_page=30" \
+            -o /tmp/community_issues.json || echo "[]" > /tmp/community_issues.json
+          curl -fsSL -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/Carloj005/UNINA-INFORMATICA-Android/releases/latest" \
+            -o /tmp/app_release.json || echo "{}" > /tmp/app_release.json
+
       - name: Build statica Portale Web
-        run: python3 info-generali/web/build_site.py --out _site --status-file /tmp/dieti_status.json
+        run: |
+          python3 info-generali/web/build_site.py \
+            --out _site \
+            --status-file /tmp/dieti_status.json \
+            --community-file /tmp/community_issues.json \
+            --app-release-file /tmp/app_release.json
 
       - name: Configura GitHub Pages
         uses: actions/configure-pages@v5

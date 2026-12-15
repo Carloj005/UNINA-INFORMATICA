@@ -1,0 +1,31 @@
+{
+  "academicYear": "2026/2027",
+  "degreeName": "Laurea Triennale in Informatica (L-31) — DIETI, Università degli Studi di Napoli Federico II",
+  "source": "Guida dello Studente A.A. 2026/2027 — Sezione 11 (Esame finale e attribuzione del punteggio finale)",
+  "totalCfuRequired": 180,
+  "electiveCfuRequired": 12,
+  "internshipCfu": 5,
+  "finalExamCfu": 4,
+  "englishCfu": 3,
+  "commissionMinPoints": 1,
+  "commissionMaxPoints": 6,
+  "speedBonus": {
+    "within3Years": 5,
+    "within4Years": 2,
+    "beyond4Years": 0
+  },
+  "averageBonus": {
+    "minBase110": 81.0,
+    "slopeNumerator": 3.0,
+    "slopeDenominator": 22.0,
+    "offset": 11.0,
+    "maxPoints": 4.0,
+    "formulaDescription": "Se base 110 (X) >= 81: X * 3 / 22 - 11 (max 4 punti); altrimenti 0."
+  },
+  "lode": {
+    "minWeightedAverage30": 28.0,
+    "minFinalScore": 110,
+    "requiresUnanimousCommission": true,
+    "note": "Con media ponderata >= 28/30 e punteggio complessivo >= 110, la Commissione può concedere la lode all'unanimità su richiesta del relatore."
+  }
+}

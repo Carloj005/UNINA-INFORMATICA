@@ -26,6 +26,9 @@ STYLES_SRC_PATH = os.path.join(SRC_DIR, "styles.css")
 APP_SRC_PATH = os.path.join(SRC_DIR, "app.js")
 THEME_INIT_SRC_PATH = os.path.join(SRC_DIR, "theme-init.js")
 EXAM_CALENDAR_PATH = os.path.join(WEB_DIR, "exam_calendar.json")
+SCHEDULE_PATH = os.path.join(WEB_DIR, "schedule.json")
+CAMPUS_PLACES_PATH = os.path.join(WEB_DIR, "campus_places.json")
+GRADUATION_RULES_PATH = os.path.join(WEB_DIR, "graduation_rules.json")
 
 LFS_POINTER_PREFIX = b"version https://git-lfs.github.com/spec/v1"
 LFS_SIZE_RE = re.compile(rb"^size\s+(\d+)", re.MULTILINE)
@@ -806,13 +809,17 @@ def main():
     parser = argparse.ArgumentParser(description="Genera il sito statico per GitHub Pages.")
     parser.add_argument("--out", default="_site", help="Cartella di output (default: _site)")
     parser.add_argument("--status-file", default="", help="Percorso opzionale a dieti_status.json da includere come fallback")
+    parser.add_argument("--community-file", default="", help="Percorso opzionale al JSON delle GitHub Issues aperte")
+    parser.add_argument("--app-release-file", default="", help="Percorso opzionale al JSON dell'ultima release app Android")
     args = parser.parse_args()
 
     out_dir = os.path.abspath(args.out)
     assets_dir = os.path.join(out_dir, "assets")
     data_dir = os.path.join(out_dir, "data")
+    api_v1_dir = os.path.join(out_dir, "api", "v1")
     os.makedirs(assets_dir, exist_ok=True)
     os.makedirs(data_dir, exist_ok=True)
+    os.makedirs(api_v1_dir, exist_ok=True)
 
     # Pulisci eventuali vecchi file con hash da build precedenti nella stessa cartella
     for stale_name in os.listdir(out_dir):
@@ -859,6 +866,128 @@ def main():
     calendar_json_rel = f"data/calendar.{content_hash8(calendar_json_bytes)}.json"
     with open(os.path.join(out_dir, calendar_json_rel), "wb") as fp:
         fp.write(calendar_json_bytes)
+
+    # Emetti endpoint statici stabili api/v1/ per App Android nativa e client esterni
+    def write_api_v1(filename: str, payload_bytes: bytes) -> str:
+        dest = os.path.join(api_v1_dir, filename)
+        with open(dest, "wb") as fp:
+            fp.write(payload_bytes)
+        return hashlib.sha256(payload_bytes).hexdigest()
+
+    def load_static_json(path: str, fallback: dict) -> bytes:
+        if path and os.path.isfile(path):
+            try:
+                parsed = json.load(open(path, encoding="utf-8"))
+                return json.dumps(parsed, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            except Exception:
+                pass
+        return json.dumps(fallback, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+    schedule_bytes = load_static_json(SCHEDULE_PATH, {"academicYear": "2026/2027", "entries": []})
+    campus_places_bytes = load_static_json(CAMPUS_PLACES_PATH, {"campuses": [], "places": []})
+    graduation_rules_bytes = load_static_json(GRADUATION_RULES_PATH, {"totalCfuRequired": 180})
+
+    community_payload = {"generatedAt": catalog["stats"]["generatedAt"], "issues": []}
+    if args.community_file and os.path.isfile(args.community_file):
+        try:
+            raw_issues = json.load(open(args.community_file, encoding="utf-8"))
+            if isinstance(raw_issues, list):
+                for item in raw_issues:
+                    if not isinstance(item, dict) or item.get("pull_request"):
+                        continue
+                    community_payload["issues"].append({
+                        "number": int(item.get("number", 0)),
+                        "title": str(item.get("title", "")).strip(),
+                        "htmlUrl": str(item.get("html_url", "")).strip(),
+                        "labels": [str(lb.get("name", "")) for lb in item.get("labels", []) if isinstance(lb, dict) and lb.get("name")],
+                        "createdAt": str(item.get("created_at", "")),
+                        "author": str((item.get("user") or {}).get("login", "")),
+                        "comments": int(item.get("comments", 0)),
+                    })
+        except Exception:
+            pass
+    community_bytes = json.dumps(community_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+    app_release_payload = {
+        "repo": "Carloj005/UNINA-INFORMATICA-Android",
+        "tagName": "",
+        "versionName": "",
+        "versionCode": 0,
+        "publishedAt": "",
+        "releaseUrl": "https://github.com/Carloj005/UNINA-INFORMATICA-Android/releases",
+        "apkUrl": "",
+        "apkSize": 0,
+        "sha256": "",
+        "notes": "",
+    }
+    if args.app_release_file and os.path.isfile(args.app_release_file):
+        try:
+            rel = json.load(open(args.app_release_file, encoding="utf-8"))
+            if isinstance(rel, dict) and rel.get("tag_name"):
+                tag = str(rel.get("tag_name", "")).strip()
+                ver_name = tag.lstrip("v")
+                apk_asset = None
+                for a in rel.get("assets", []):
+                    if isinstance(a, dict) and str(a.get("name", "")).lower().endswith(".apk"):
+                        apk_asset = a
+                        break
+                body_txt = str(rel.get("body", "") or "")
+                sha_m = re.search(r"sha256[:\s`]+([a-fA-F0-9]{64})", body_txt)
+                vcode_m = re.search(r"versionCode[:\s`]+(\d+)", body_txt)
+                if not vcode_m:
+                    parts = [int(x) for x in re.findall(r"\d+", ver_name)[:3]]
+                    while len(parts) < 3:
+                        parts.append(0)
+                    vcode = parts[0] * 10000 + parts[1] * 100 + parts[2]
+                else:
+                    vcode = int(vcode_m.group(1))
+                app_release_payload.update({
+                    "tagName": tag,
+                    "versionName": ver_name,
+                    "versionCode": vcode,
+                    "publishedAt": str(rel.get("published_at", "")),
+                    "releaseUrl": str(rel.get("html_url", app_release_payload["releaseUrl"])),
+                    "apkUrl": str(apk_asset.get("browser_download_url", "")) if apk_asset else "",
+                    "apkSize": int(apk_asset.get("size", 0)) if apk_asset else 0,
+                    "sha256": sha_m.group(1).lower() if sha_m else "",
+                    "notes": body_txt[:4000],
+                })
+        except Exception:
+            pass
+    app_release_bytes = json.dumps(app_release_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+    meta_payload = {
+        "schemaVersion": 1,
+        "generatedAt": catalog["stats"]["generatedAt"],
+        "generatedAtIso": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "hashes": {
+            "catalog": write_api_v1("catalog.json", catalog_json_bytes),
+            "calendar": write_api_v1("calendar.json", calendar_json_bytes),
+            "schedule": write_api_v1("schedule.json", schedule_bytes),
+            "campusPlaces": write_api_v1("campus_places.json", campus_places_bytes),
+            "graduationRules": write_api_v1("graduation_rules.json", graduation_rules_bytes),
+            "community": write_api_v1("community.json", community_bytes),
+            "appRelease": write_api_v1("app_release.json", app_release_bytes),
+        },
+        "endpoints": {
+            "catalog": "api/v1/catalog.json",
+            "calendar": "api/v1/calendar.json",
+            "schedule": "api/v1/schedule.json",
+            "campusPlaces": "api/v1/campus_places.json",
+            "graduationRules": "api/v1/graduation_rules.json",
+            "community": "api/v1/community.json",
+            "appRelease": "api/v1/app_release.json",
+            "statusLive": "https://raw.githubusercontent.com/Carloj005/UNINA-INFORMATICA/status-data/dieti_status.json",
+            "statusFallback": "data/dieti_status.json",
+        },
+        "stats": {
+            "totalFiles": len(catalog["files"]),
+            "totalCourses": len(catalog["courses"]),
+            "teamsCount": catalog["stats"]["teamsCount"],
+            "totalExamDates": calendar_payload.get("totalDates", 0),
+        },
+    }
+    write_api_v1("meta.json", json.dumps(meta_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
     # Includi snapshot fallback dello stato sito DIETI (il client preferisce sempre il feed live su status-data)
     status_dest = os.path.join(data_dir, "dieti_status.json")
