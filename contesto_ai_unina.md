@@ -163,6 +163,9 @@ Il [README.md](./README.md) funge da hub centrale della community e include:
 - **Contratto API Statico `api/v1/` per App Android Nativa (`UNINA-INFORMATICA-Android`, Dicembre 2026):**
   - Aggiunti in `info-generali/web/` i dataset strutturati `schedule.json` (orario lezioni 2026/2027 completo per 1°–3° anno e canali `FG1–FG3`), `campus_places.json` (aule/edifici MSA e Via Claudio con coordinate GPS) e `graduation_rules.json` (formula ufficiale voto di laurea Sez. 11 Guida 2026/2027).
   - Estesi `build_site.py`, `check_dieti_status.py` (con `extraServices` Segrepass e Docenti UNINA), `deploy-pages.yml` e `verify_portal_build.py` per emettere e validare gli endpoint stabili `api/v1/{meta,catalog,calendar,schedule,campus_places,graduation_rules,community,app_release}.json` su GitHub Pages senza rate-limit `eduroam`.
+- **Hardening CI / Branch Protection & Appunti APSD 2026-2027 (PR #43, Dicembre 2026):**
+  - Impostato `cancel-in-progress: false` su `group: "pages"` in `.github/workflows/deploy-pages.yml` (evitando run cancellati su trigger ravvicinati) e attivata su GitHub la protezione del branch `master` contro `--force` push ed eliminazioni (`allow_force_pushes: false`, `allow_deletions: false`, senza bloccare push diretti di owner e `github-actions[bot]`).
+  - Unita la **PR #43** di `dellagattamichela` (Michela Della Gatta): integrata in `APSD / Prof-MassimoBenerecetti/appunti/` la dispensa LaTeX completa da `454` pagine (`Appunti Michela Della Gatta - APSD 2026-2027.pdf`, ~21,7 MB su Git LFS) e riallineato `Analisi e Progettazione di Strutture Dati/README.md` al conteggio reale indicizzato (`190 file`).
 
 ---
 
