@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  # Evita di annullare deploy in corso o segnare check cancelled su trigger ravvicinati
+  cancel-in-progress: false
 
 jobs:
   sync-calendar:
