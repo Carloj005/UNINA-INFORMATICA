@@ -6,13 +6,13 @@ Questo pacchetto raccoglie e organizza i sorgenti completi delle sessioni di lab
 
 Per chi desidera scaricare l'intero archivio in un unico pacchetto compresso, è disponibile il file [laboratorio-socket-c.zip](./laboratorio-socket-c.zip).
 
-Per gli esercizi teorico-pratici scritti su IPv4 subnetting, algoritmo Distance Vector, bit stuffing, parità 2D, codici a blocchi/Hamming e CRC è inoltre disponibile [Esercitazione 01 - Livello di Rete e Collegamento.pdf](./Esercitazione%2001%20-%20Livello%20di%20Rete%20e%20Collegamento.pdf).
+Per gli esercizi teorico-pratici scritti su IPv4 subnetting, routing, framing, controllo degli errori e livello di collegamento sono inoltre disponibili [Esercitazione 01 - Livello di Rete e Collegamento.pdf](./Esercitazione%2001%20-%20Livello%20di%20Rete%20e%20Collegamento.pdf), [Esercitazione 02 - Livello di Rete e Collegamento.pdf](./Esercitazione%2002%20-%20Livello%20di%20Rete%20e%20Collegamento.pdf) ed [Esercitazione 03 - Livello di Rete e Collegamento.pdf](./Esercitazione%2003%20-%20Livello%20di%20Rete%20e%20Collegamento.pdf).
 
 ---
 
 ## 📂 Struttura delle Esercitazioni di Laboratorio
 
-Le esercitazioni sono suddivise in 6 moduli tematici progressivi:
+Le esercitazioni sono suddivise in 7 moduli tematici progressivi:
 
 1. **[01-dns-http-whois](./01-dns-http-whois/)** — Risoluzione DNS e client applicativi TCP (`getaddrinfo()`, HTTP GET, WHOIS)
 2. **[02-tcp-client-server-basic](./02-tcp-client-server-basic/)** — Fondamenti di programmazione Client/Server TCP (echo, interi, endianness, `fork()`)
@@ -20,6 +20,7 @@ Le esercitazioni sono suddivise in 6 moduli tematici progressivi:
 4. **[04-udp-client-server](./04-udp-client-server/)** — Comunicazione non orientata alla connessione UDP (`sendto`/`recvfrom`, `SO_RCVTIMEO`, multi-client)
 5. **[05-broadcast-multicast](./05-broadcast-multicast/)** — Comunicazione di gruppo a livello di trasporto (`SO_BROADCAST`, `IP_ADD_MEMBERSHIP`)
 6. **[06-simulazione-prova-pratica](./06-simulazione-prova-pratica/)** — Simulazione di prova pratica svolta (Client HTTP/TCP, Server/Client concorrente con `select`, Server/Client UDP con statistiche e risposte teoriche Wireshark/DNS/TCP), comprensiva di risposte in [`domande-risposte.md`](./06-simulazione-prova-pratica/domande-risposte.md) e archivio completo [`esercitazione_reti_svolta.zip`](./06-simulazione-prova-pratica/esercitazione_reti_svolta.zip)
+7. **[07-seconda-prova-valutativa](./07-seconda-prova-valutativa/)** — Seconda prova valutativa svolta (Subnetting/forwarding, Distance Vector, analisi cattura Wireshark/ICMP, OSPF e BGP, NAT, Switch Ethernet, Hamming e CRC), comprensiva di traccia [`Traccia.pdf`](./07-seconda-prova-valutativa/Traccia.pdf) e risposte complete in [`Risposte.md`](./07-seconda-prova-valutativa/Risposte.md)
 
 ```text
 esercizi/
@@ -56,13 +57,18 @@ esercizi/
 │   ├── multicast_chat.c            # Chat P2P di gruppo multicast con select() e IP_ADD_MEMBERSHIP
 │   ├── Makefile                    # Script di compilazione
 │   └── README.md                   # Note teoriche sulle opzioni socket IPv4
-└── 06-simulazione-prova-pratica/   # Simulazione di prova pratica svolta
-    ├── http/client.c               # Esercizio 1: Client HTTP/1.1 GET via socket TCP
-    ├── select/                     # Esercizio 2: Server TCP concorrente con select() e client
-    ├── udp/                        # Esercizio 3: Server/Client UDP con calcolo su interi 32-bit
-    ├── domande-risposte.md         # Esercizi 4-6: Risposte su DNS, Go-Back-N/SR e TCP SEQ/ACK
-    ├── esercitazione_reti_svolta.zip # Archivio completo della simulazione svolta
-    └── README.md                   # Traccia e istruzioni di compilazione ed esecuzione
+├── 06-simulazione-prova-pratica/   # Simulazione di prova pratica svolta
+│   ├── http/client.c               # Esercizio 1: Client HTTP/1.1 GET via socket TCP
+│   ├── select/                     # Esercizio 2: Server TCP concorrente con select() e client
+│   ├── udp/                        # Esercizio 3: Server/Client UDP con calcolo su interi 32-bit
+│   ├── domande-risposte.md         # Esercizi 4-6: Risposte su DNS, Go-Back-N/SR e TCP SEQ/ACK
+│   ├── esercitazione_reti_svolta.zip # Archivio completo della simulazione svolta
+│   └── README.md                   # Traccia e istruzioni di compilazione ed esecuzione
+└── 07-seconda-prova-valutativa/    # Seconda prova valutativa svolta (livello rete e collegamento)
+    ├── Traccia.pdf                 # Traccia ufficiale con i 7 esercizi e figure
+    ├── Risposte.md                 # Risposte complete con calcoli e motivazioni
+    ├── reti-seconda-prova.zip      # Archivio originale della prova
+    └── README.md                   # Istruzioni della prova
 ```
 
 ---
