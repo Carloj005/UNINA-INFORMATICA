@@ -1,6 +1,6 @@
 # Domande con Risposte di Programmazione 1 — Prof. Daniel Riccio (ATTENZIONE: NON SONO TUTTE LE DOMANDE POSSIBILI, STUDIATE ANCHE DAL MATERIALE UFFICIALE)
 
-> Raccolta consolidata e approfondita delle domande d'esame orale del **Prof. Daniel Riccio**, ricavata dai 18 resoconti reali dell'appello di Gennaio 2021 ([Domande Orale Riccio - Gennaio 2021.pdf](./Domande%20Orale%20Riccio%20-%20Gennaio%202021.pdf)) con risposte completate e verificate rispetto allo standard C. In fondo trovi la sezione **[Domande Più Quotate](#domande-piu-quotate)** con i numeri delle domande più frequenti.
+> Raccolta consolidata e approfondita delle domande d'esame orale del **Prof. Daniel Riccio**, ricavata dai 18 resoconti reali dell'appello di Gennaio 2021 ([Domande Orale Riccio - Gennaio 2021.pdf](./Domande%20Orale%20Riccio%20-%20Gennaio%202021.pdf)) più 1 resoconto di Dicembre 2026 (**19 esami totali**), con risposte completate e verificate rispetto allo standard C. In fondo trovi la sezione **[Domande Più Quotate](#domande-piu-quotate)** con i numeri delle domande più frequenti.
 
 **1. Ricorsione: cos'è, su quale principio si basa e differenza rispetto all'iterazione**
 Una funzione ricorsiva è una funzione che, all'interno della propria definizione, richiama sé stessa su istanze progressivamente più piccole dello stesso problema fino a raggiungere un **caso base** risolvibile direttamente (condizione di terminazione). Una volta raggiunto il caso base, le chiamate terminano a ritroso ricomponendo la soluzione finale.
@@ -271,31 +271,82 @@ int main(int argc, char *argv[])
 * **Valori vero e falso in C:** `0` rappresenta **falso**, mentre qualsiasi valore diverso da `0` (tipicamente `1`) rappresenta **vero**. Dallo standard C99 è disponibile anche `<stdbool.h>` con il tipo `bool` e le costanti `true` (`1`) e `false` (`0`).
 * **`NULL`:** è una macro standard (definita es. in `<stddef.h>` / `<stdlib.h>`) che rappresenta il **puntatore nullo**, ossia un puntatore che non fa riferimento ad alcuna locazione valida di memoria.
 
+**45. Notazione della complessità della ricerca binaria e dimostrazione**
+Per un array ordinato di dimensione $n$:
+* **Caso migliore:** **$\Omega(1)$** (o $\Theta(1)$) — l'elemento cercato coincide subito con l'elemento mediano al primo confronto.
+* **Caso peggiore (e medio):** **$O(\log_2 n)$** (più precisamente **$\Theta(\log n)$**) — in termini di confronti, lo spazio di ricerca si dimezza a ogni passo.
+
+**Dimostrazione (metodo dello srotolamento / dimezzamento successivo):**
+* Sia $T(n)$ il tempo di esecuzione nel caso peggiore. A ogni iterazione (o chiamata ricorsiva) si esegue un numero costante $c$ di operazioni elementari (calcolo di `med` e confronti) e ci si riduce a un sottoarray di dimensione al più $\lfloor n / 2 \rfloor$:
+  $$T(n) = T(n/2) + c, \qquad T(1) = c$$
+* Svolgendo la ricorrenza per $k$ passi:
+  $$T(n) = T(n/2^2) + 2c = T(n/2^3) + 3c = \dots = T(n/2^k) + k \cdot c$$
+* L'algoritmo termina quando la porzione residua contiene $1$ elemento, cioè quando:
+  $$\frac{n}{2^k} = 1 \implies 2^k = n \implies k = \log_2 n$$
+* Sostituendo $k = \log_2 n$:
+  $$T(n) = T(1) + c \cdot \log_2 n = c + c \log_2 n = \Theta(\log n) \in O(\log_2 n)$$
+* *(Con $n$ qualsiasi non potenza di 2, il numero massimo di iterazioni è $\lfloor \log_2 n \rfloor + 1$, che appartiene comunque a $O(\log_2 n)$.)*
+* **Complessità spaziale:** **$O(1)$** nella versione iterativa; **$O(\log_2 n)$** nella versione ricorsiva (un record di attivazione per ciascuna delle $\approx \log_2 n$ chiamate sullo stack).
+
+**46. Come funziona l'inserimento in coda in una lista**
+Per inserire un nuovo valore `val` alla fine (in coda) di una lista collegata si crea innanzitutto il nuovo nodo e se ne imposta `next = NULL`:
+```c
+typedef struct nodo {
+    int dato;
+    struct nodo *next;
+} Nodo;
+
+/* Caso 1: lista singolarmente concatenata con solo puntatore head — O(n) */
+void inserisci_in_coda(Nodo **head, int val) {
+    Nodo *nuovo = (Nodo *)malloc(sizeof(Nodo));
+    if (nuovo == NULL) return;
+    nuovo->dato = val;
+    nuovo->next = NULL;
+
+    if (*head == NULL) {
+        *head = nuovo;          /* lista vuota: il nuovo nodo diventa la testa */
+        return;
+    }
+    Nodo *curr = *head;
+    while (curr->next != NULL) { /* scorre fino all'ultimo nodo */
+        curr = curr->next;
+    }
+    curr->next = nuovo;         /* collega l'ultimo nodo al nuovo */
+}
+```
+* **Casi da gestire:**
+  1. **Lista vuota (`head == NULL`):** il nuovo nodo diventa il primo (e unico) nodo, quindi si aggiorna `head = nuovo` (e `tail = nuovo` se presente).
+  2. **Lista non vuota:** si aggancia `nuovo` al campo `next` dell'ultimo nodo corrente.
+* **Complessità e ottimizzazione con puntatore `tail`:**
+  * **Solo `head` (`S_L`):** occorre scorrere tutti gli $n$ nodi per trovare l'ultimo (`curr->next == NULL`) → tempo **$O(n)$**.
+  * **Con puntatore `tail` (`S_L` o `D_L`):** si collega direttamente `tail->next = nuovo` (in `D_L` anche `nuovo->prev = tail`), poi `tail = nuovo` → tempo **$O(1)$** senza alcuno scorrimento.
+* **Nota sul doppio puntatore (`Nodo **head`):** si passa l'indirizzo di `head` affinché la funzione possa modificare il puntatore originale nel caso di lista vuota (in alternativa la funzione può restituire il nuovo `Nodo *head`).
+
 ---
 
 <a id="domande-piu-quotate"></a>
-## Domande Più Quotate (Appello Gennaio 2021 — su 18 esami)
+## Domande Più Quotate (su 19 esami: 18 Gennaio 2021 + 1 Dicembre 2026)
 
-Classifica degli argomenti e delle domande chieste più frequentemente dal **Prof. Daniel Riccio** nei 18 orali raccolti nel PDF originale, con il riferimento diretto al numero della domanda in questo documento:
+Classifica degli argomenti e delle domande chieste più frequentemente dal **Prof. Daniel Riccio** nei 19 orali raccolti (18 dal PDF di Gennaio 2021 + 1 resoconto di Dicembre 2026), con il riferimento diretto al numero della domanda in questo documento:
 
-### Top 1 — Presenti in 5–6 esami su 18 (Altissima probabilità)
-* **Puntatori, dereferenziazione, `void *` e casting** *(6/18 esami)* → Domande **#10**, **#11**, **#12**
-* **Allocazione dinamica (`malloc`, `calloc`, `free` ed errori tipici)** *(5/18 esami)* → Domande **#14**, **#15**, **#16**
-* **Coda (FIFO, costo $O(1)$, confronto con lista, conteggio elementi)** *(5/18 esami)* → Domande **#25**, **#26**
-* **Ricorsione, record di attivazione sullo stack e stack esplicito** *(5/18 esami)* → Domande **#1**, **#2**, **#3**, **#4**
-* **Strutture ricorsive e liste (cancellazione `S_L`/`D_L`, circolari, sentinella)** *(5/18 esami)* → Domande **#21**, **#27**, **#28**, **#29**
-* **Stringhe e caratteri (`'\0'`, `strcmp` ASCII, `char`/`unsigned char`, inversione)** *(5/18 esami)* → Domande **#39**, **#40**
+### Top 1 — Presenti in 5–6 esami su 19 (Altissima probabilità)
+* **Puntatori, dereferenziazione, `void *` e casting** *(6/19 esami)* → Domande **#10**, **#11**, **#12**
+* **Strutture ricorsive e liste (inserimento/cancellazione `S_L`/`D_L`, circolari, sentinella)** *(6/19 esami)* → Domande **#21**, **#27**, **#28**, **#29**, **#46**
+* **Allocazione dinamica (`malloc`, `calloc`, `free` ed errori tipici)** *(5/19 esami)* → Domande **#14**, **#15**, **#16**
+* **Coda (FIFO, costo $O(1)$, confronto con lista, conteggio elementi)** *(5/19 esami)* → Domande **#25**, **#26**
+* **Ricorsione, record di attivazione sullo stack e stack esplicito** *(5/19 esami)* → Domande **#1**, **#2**, **#3**, **#4**
+* **Stringhe e caratteri (`'\0'`, `strcmp` ASCII, `char`/`unsigned char`, inversione)** *(5/19 esami)* → Domande **#39**, **#40**
 
-### Top 2 — Presenti in 3–4 esami su 18 (Molto frequenti)
-* **Stack (LIFO, implementazione su array e stack esplicito)** *(4/18 esami)* → Domande **#4**, **#24**
-* **Passaggio di parametri, array a funzioni, `const` e `argc`/`argv`** *(4/18 esami)* → Domande **#19**, **#38**, **#41**, **#42**
-* **Bubble Sort e ordinamento di liste** *(4/18 esami)* → Domande **#33**, **#34**
-* **Ricerca binaria (iterativa, ricorsiva, $O(\log_2 n)$, ordinamento preventivo)** *(3/18 esami)* → Domanda **#31**
-* **Counting Sort (funzionamento, $O(n + k)$, svantaggi in memoria)** *(3/18 esami)* → Domanda **#32**
-* **Sequenza di Fibonacci (ricorsiva, $O(2^n)$ e versione iterativa)** *(3/18 esami)* → Domanda **#6**
-* **Complessità di algoritmo, complessità del problema e $O$-grande** *(3/18 esami)* → Domande **#8**, **#9**
+### Top 2 — Presenti in 3–4 esami su 19 (Molto frequenti)
+* **Ricerca binaria (funzionamento, complessità, dimostrazione, iterativa/ricorsiva)** *(4/19 esami)* → Domande **#31**, **#45**
+* **Complessità di algoritmo, complessità del problema, $O$-grande e dimostrazione** *(4/19 esami)* → Domande **#8**, **#9**, **#45**
+* **Stack (LIFO, implementazione su array e stack esplicito)** *(4/19 esami)* → Domande **#4**, **#24**
+* **Passaggio di parametri, array a funzioni, `const` e `argc`/`argv`** *(4/19 esami)* → Domande **#19**, **#38**, **#41**, **#42**
+* **Bubble Sort e ordinamento di liste** *(4/19 esami)* → Domande **#33**, **#34**
+* **Counting Sort (funzionamento, $O(n + k)$, svantaggi in memoria)** *(3/19 esami)* → Domanda **#32**
+* **Sequenza di Fibonacci (ricorsiva, $O(2^n)$ e versione iterativa)** *(3/19 esami)* → Domanda **#6**
 
-### Altre Domande Ricorrenti — Presenti in 2 esami su 18
+### Altre Domande Ricorrenti — Presenti in 2 esami su 19
 * **Torre di Hanoi e complessità $O(2^n)$** → Domanda **#7**
 * **`sizeof` e dimensione di una `struct`** → Domanda **#22**
 * **`union`** → Domanda **#23**
@@ -304,4 +355,4 @@ Classifica degli argomenti e delle domande chieste più frequentemente dal **Pro
 * **Costanti `const` e `#define`** → Domande **#37**, **#38**
 * **Cicli infiniti (`while` / `for`), `break` e `continue`** → Domanda **#43**
 
-<!-- Per aggiungere nuove domande in futuro, prosegui la numerazione da **45. ...** sopra il separatore `---` e aggiorna la sezione "Domande Più Quotate" se necessario. -->
+<!-- Per aggiungere nuove domande in futuro, prosegui la numerazione da **47. ...** sopra il separatore `---` e aggiorna la sezione "Domande Più Quotate" se necessario. -->
