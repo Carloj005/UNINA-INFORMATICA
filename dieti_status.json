@@ -1,0 +1,82 @@
+{
+  "status": "online",
+  "label": "Online",
+  "summary": "Il sito del Corso di Laurea DIETI e la pagina del Calendario Esami sono raggiungibili.",
+  "checkedAt": "2026-12-26T12:31:11Z",
+  "url": "https://informatica.dieti.unina.it/index.php/it/",
+  "httpStatus": 200,
+  "latencyMs": 1332,
+  "uptimePct": 100,
+  "services": [
+    {
+      "id": "portal",
+      "name": "Sito CdL Informatica DIETI",
+      "url": "https://informatica.dieti.unina.it/index.php/it/",
+      "status": "online",
+      "httpStatus": 200,
+      "latencyMs": 1332,
+      "detail": "HTTP 200 • 1332 ms"
+    },
+    {
+      "id": "calendar",
+      "name": "Pagina Calendario Esami",
+      "url": "https://informatica.dieti.unina.it/index.php/it/servizi-per-gli-studenti/calendario-esami/calendario-esami-laurea-triennale",
+      "status": "online",
+      "httpStatus": 200,
+      "latencyMs": 1307,
+      "detail": "HTTP 200 • 1307 ms"
+    }
+  ],
+  "extraServices": [
+    {
+      "id": "segrepass",
+      "name": "Segrepass UNINA",
+      "url": "https://www.segrepass.unina.it/",
+      "status": "down",
+      "httpStatus": 0,
+      "latencyMs": 462,
+      "detail": "Errore certificato SSL/TLS"
+    },
+    {
+      "id": "docenti",
+      "name": "Portale Docenti UNINA",
+      "url": "https://www.docenti.unina.it/",
+      "status": "online",
+      "httpStatus": 200,
+      "latencyMs": 707,
+      "detail": "HTTP 200 • 707 ms"
+    }
+  ],
+  "history": [
+    {
+      "t": "2026-12-25T19:32:07Z",
+      "s": "online",
+      "ms": 2041,
+      "c": 200
+    },
+    {
+      "t": "2026-12-25T21:39:06Z",
+      "s": "online",
+      "ms": 1570,
+      "c": 200
+    },
+    {
+      "t": "2026-12-26T01:49:35Z",
+      "s": "online",
+      "ms": 1539,
+      "c": 200
+    },
+    {
+      "t": "2026-12-26T08:44:47Z",
+      "s": "online",
+      "ms": 2048,
+      "c": 200
+    },
+    {
+      "t": "2026-12-26T12:31:11Z",
+      "s": "online",
+      "ms": 1332,
+      "c": 200
+    }
+  ]
+}
