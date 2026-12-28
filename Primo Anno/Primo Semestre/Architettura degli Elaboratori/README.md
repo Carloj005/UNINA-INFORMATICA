@@ -10,7 +10,7 @@
 - **Settore Scientifico-Disciplinare (SSD):** `INFO-01/A`
 - **Propedeuticità:** Nessuna
 - **Modalità d'Esame:** L’esame si articola in prova: Scritta e orale. Per la prova scritta, i quesiti sono a risposta multipla e/o a risposta libera.
-- **Copertura Materiale:** 🟢 Ricco (29 file)
+- **Copertura Materiale:** 🟢 Ricco (37 file)
 - **Stato Esame (Tracker Autore):** ✅ Completato / Superato
 
 ## 🎯 Obiettivi Formativi
@@ -19,6 +19,6 @@ Conoscere e applicare le principali codifiche digitali dei dati. Saper interpret
 
 ## 👨‍🏫 Canali e Docenti
 
-- [Prof. Luigi Sauro](./Prof-LuigiSauro) *(22 file)*
+- [Prof. Luigi Sauro](./Prof-LuigiSauro) *(30 file)*
 - [Prof.ssa Silvia Rossi](./Prof-SilviaRossi) *(7 file)*
 - [Prof.ssa Alessandra Somma](./Prof-AlessandraSomma) *(vuoto)*

@@ -168,6 +168,9 @@ Il [README.md](./README.md) funge da hub centrale della community e include:
   - Unita la **PR #43** di `dellagattamichela` (Michela Della Gatta): integrata in `APSD / Prof-MassimoBenerecetti/appunti/` la dispensa LaTeX completa da `454` pagine (`Appunti Michela Della Gatta - APSD 2026-2027.pdf`, ~21,7 MB su Git LFS) e riallineato `Analisi e Progettazione di Strutture Dati/README.md` al conteggio reale indicizzato (`190 file`).
 - **Catalogo Suite Interattive `tools.json` & Integrazione BDD Esame 30L Suite (Dicembre 2026):**
   - Aggiunto [`info-generali/web/tools.json`](./info-generali/web/tools.json) ed estesi `build_site.py`, `verify_portal_build.py` e `info-generali/web/src/app.js` per emettere `api/v1/tools.json` (indicizzato in `api/v1/meta.json` sotto `hashes.tools` / `endpoints.tools`) e collegare la companion app open-source [`Carloj005/UNINA-INFORMATICA-BDD-Suite`](https://github.com/Carloj005/UNINA-INFORMATICA-BDD-Suite) (Web App PWA offline + App Desktop Tauri Win/macOS/Linux) nella scheda di *Basi di Dati* (`Primo Anno/Secondo Semestre/Basi di Dati/README.md`, Portale Web e App Android). Zero impatto su quota Git LFS (`0 byte`).
+- **Appunti Architettura (Prof. Sauro) & Slide Programmazione 1 2026/2027 (Prof. Prevete) (PR #45 e #46, Dicembre 2026):**
+  - Unita la **PR #45** di `Zamv00` (Samuele Brandi): aggiunti in `Architettura degli Elaboratori / Prof-LuigiSauro/appunti/Appunti Samuele Brandi/` 7 PDF (Capitoli 1–3, 5–8, ~4,57 MB su Git LFS) e `Guida esercizi cache.md`, portando il corso a `37 file` (`30 file` nel canale Sauro).
+  - Unita la **PR #46** di `Zamv00` (Samuele Brandi): aggiunte in `Programmazione 1 / Prof-RobertoPrevete/slides/` le 33 slide/risorse A.A. 2026/2027 (Lezioni 1–44, ~14,03 MB su Git LFS + `lezione_14_2026_10_09_iterazione2.c`), portando il corso a **🟢 Ricco (`36 file`**, `34 file` nel canale Prevete) e aggiornando tutti i README e la dashboard principale.
 
 ---
 

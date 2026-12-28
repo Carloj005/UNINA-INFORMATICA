@@ -10,7 +10,7 @@
 - **Settore Scientifico-Disciplinare (SSD):** `INFO-01/A`
 - **Propedeuticità:** Nessuna
 - **Modalità d'Esame:** L’esame si articola in prova: Scritta e orale. Per la prova scritta, i quesiti sono a risposta libera, esercizi numerici, sviluppo di piccoli progetti/esercizi, algoritmi e software.
-- **Copertura Materiale:** 🟡 Parziale (3 file)
+- **Copertura Materiale:** 🟢 Ricco (36 file)
 - **Stato Esame (Tracker Autore):** ✅ Completato / Superato
 
 ## 🎯 Obiettivi Formativi
@@ -23,4 +23,4 @@ L'obiettivo del Corso è quello di presentare il paradigma della programmazione 
 - [Prof. Francesco Isgrò](./Prof-FrancescoIsgro) *(vuoto)*
 - [Prof. Giuliano Laccetti](./Prof-GiulianoLaccetti) *(vuoto)*
 - [Prof. Luigi Sauro](./Prof-LuigiSauro) *(vuoto)*
-- [Prof. Roberto Prevete](./Prof-RobertoPrevete) *(1 file)*
+- [Prof. Roberto Prevete](./Prof-RobertoPrevete) *(34 file)*
