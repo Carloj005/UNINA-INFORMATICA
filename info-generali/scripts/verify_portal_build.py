@@ -259,6 +259,7 @@ def main() -> int:
                 "graduation_rules.json",
                 "community.json",
                 "app_release.json",
+                "tools.json",
             ):
                 p_api = os.path.join(api_v1_dir, req_file)
                 if not os.path.isfile(p_api):
@@ -274,6 +275,10 @@ def main() -> int:
             rules_obj = json.load(open(os.path.join(api_v1_dir, "graduation_rules.json"), encoding="utf-8"))
             if int(rules_obj.get("totalCfuRequired", 0)) != 180:
                 errors.append("[API v1] graduation_rules.json totalCfuRequired != 180")
+            tools_obj = json.load(open(os.path.join(api_v1_dir, "tools.json"), encoding="utf-8"))
+            for t in tools_obj.get("tools", []):
+                if not str(t.get("webUrl", "")).startswith("https://"):
+                    errors.append(f"[API v1] tools.json webUrl non HTTPS: {t.get('id')!r}")
         except Exception as exc:
             errors.append(f"[API v1] Errore validazione api/v1/: {exc}")
 

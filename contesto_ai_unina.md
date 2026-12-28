@@ -166,6 +166,8 @@ Il [README.md](./README.md) funge da hub centrale della community e include:
 - **Hardening CI / Branch Protection & Appunti APSD 2026-2027 (PR #43, Dicembre 2026):**
   - Impostato `cancel-in-progress: false` su `group: "pages"` in `.github/workflows/deploy-pages.yml` (evitando run cancellati su trigger ravvicinati) e attivata su GitHub la protezione del branch `master` contro `--force` push ed eliminazioni (`allow_force_pushes: false`, `allow_deletions: false`, senza bloccare push diretti di owner e `github-actions[bot]`).
   - Unita la **PR #43** di `dellagattamichela` (Michela Della Gatta): integrata in `APSD / Prof-MassimoBenerecetti/appunti/` la dispensa LaTeX completa da `454` pagine (`Appunti Michela Della Gatta - APSD 2026-2027.pdf`, ~21,7 MB su Git LFS) e riallineato `Analisi e Progettazione di Strutture Dati/README.md` al conteggio reale indicizzato (`190 file`).
+- **Catalogo Suite Interattive `tools.json` & Integrazione BDD Esame 30L Suite (Dicembre 2026):**
+  - Aggiunto [`info-generali/web/tools.json`](./info-generali/web/tools.json) ed estesi `build_site.py`, `verify_portal_build.py` e `info-generali/web/src/app.js` per emettere `api/v1/tools.json` (indicizzato in `api/v1/meta.json` sotto `hashes.tools` / `endpoints.tools`) e collegare la companion app open-source [`Carloj005/UNINA-INFORMATICA-BDD-Suite`](https://github.com/Carloj005/UNINA-INFORMATICA-BDD-Suite) (Web App PWA offline + App Desktop Tauri Win/macOS/Linux) nella scheda di *Basi di Dati* (`Primo Anno/Secondo Semestre/Basi di Dati/README.md`, Portale Web e App Android). Zero impatto su quota Git LFS (`0 byte`).
 
 ---
 

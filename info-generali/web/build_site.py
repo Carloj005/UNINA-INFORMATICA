@@ -29,6 +29,7 @@ EXAM_CALENDAR_PATH = os.path.join(WEB_DIR, "exam_calendar.json")
 SCHEDULE_PATH = os.path.join(WEB_DIR, "schedule.json")
 CAMPUS_PLACES_PATH = os.path.join(WEB_DIR, "campus_places.json")
 GRADUATION_RULES_PATH = os.path.join(WEB_DIR, "graduation_rules.json")
+TOOLS_PATH = os.path.join(WEB_DIR, "tools.json")
 
 LFS_POINTER_PREFIX = b"version https://git-lfs.github.com/spec/v1"
 LFS_SIZE_RE = re.compile(rb"^size\s+(\d+)", re.MULTILINE)
@@ -855,7 +856,18 @@ def main():
         fp.write(app_bytes)
 
     # Emetti catalog.<hash>.json e calendar.<hash>.json separati per invalidazione cache indipendente
+    tools_payload_obj = {"schemaVersion": 1, "tools": []}
+    if os.path.isfile(TOOLS_PATH):
+        try:
+            loaded_tools = json.load(open(TOOLS_PATH, encoding="utf-8"))
+            if isinstance(loaded_tools, dict) and isinstance(loaded_tools.get("tools"), list):
+                tools_payload_obj = loaded_tools
+        except Exception:
+            pass
+    tools_bytes = json.dumps(tools_payload_obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
     client_catalog = pack_catalog_for_client(catalog)
+    client_catalog["tools"] = tools_payload_obj.get("tools", [])
     catalog_json_bytes = json.dumps(client_catalog, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     catalog_json_rel = f"data/catalog.{content_hash8(catalog_json_bytes)}.json"
     with open(os.path.join(out_dir, catalog_json_rel), "wb") as fp:
@@ -968,6 +980,7 @@ def main():
             "graduationRules": write_api_v1("graduation_rules.json", graduation_rules_bytes),
             "community": write_api_v1("community.json", community_bytes),
             "appRelease": write_api_v1("app_release.json", app_release_bytes),
+            "tools": write_api_v1("tools.json", tools_bytes),
         },
         "endpoints": {
             "catalog": "api/v1/catalog.json",
@@ -977,6 +990,7 @@ def main():
             "graduationRules": "api/v1/graduation_rules.json",
             "community": "api/v1/community.json",
             "appRelease": "api/v1/app_release.json",
+            "tools": "api/v1/tools.json",
             "statusLive": "https://raw.githubusercontent.com/Carloj005/UNINA-INFORMATICA/status-data/dieti_status.json",
             "statusFallback": "data/dieti_status.json",
         },

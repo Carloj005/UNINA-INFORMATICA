@@ -2025,9 +2025,34 @@
     return `${SVG_ICONS.circle} <span>Da popolare</span>`;
   };
 
+  const getCourseTools = (courseName) =>
+    (Array.isArray(DATA.tools) ? DATA.tools : []).filter(
+      (t) => t && t.course && t.course.toLowerCase() === String(courseName || '').toLowerCase() && isSafeHttpsUrl(t.webUrl),
+    );
+
   const openCourseModal = (c) => {
     document.getElementById('course-modal-title').textContent = c.name;
     document.getElementById('course-modal-sub').textContent = `${c.titleEn} • ${c.yearGroup} (${c.semester} semestre) • ${c.cfu} crediti • Settore ${c.ssd.toLowerCase()}`;
+    const courseTools = getCourseTools(c.name);
+    const toolsHtml = courseTools.length
+      ? courseTools
+          .map((t) => {
+            const desktopBtn = isSafeHttpsUrl(t.desktopReleasesUrl)
+              ? `<a class="btn" href="${escapeHtml(t.desktopReleasesUrl)}" target="_blank" rel="noopener">${SVG_ICONS.link} Scarica Desktop (Win/macOS/Linux)</a>`
+              : '';
+            return `
+              <div style="margin:0 0 16px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2,var(--bg));">
+                <div style="font-weight:700;font-size:0.9375rem;margin-bottom:4px;">${escapeHtml(t.title)}</div>
+                <div style="color:var(--muted);font-size:0.84rem;margin-bottom:10px;">${escapeHtml(t.subtitle || '')}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <a class="btn btn-primary" href="${escapeHtml(t.webUrl)}" target="_blank" rel="noopener">${SVG_ICONS.link} Apri Web App (Offline)</a>
+                  ${desktopBtn}
+                </div>
+              </div>
+            `;
+          })
+          .join('')
+      : '';
     const renderModalClone = () => {
       const cloneCmd = buildGitCloneCmd(c.relPath, currentGitOs);
       const cmdBox = document.getElementById('modal-clone-box');
@@ -2039,6 +2064,7 @@
       if (copyBtn) copyBtn.onclick = () => copyText(cloneCmd, 'Comandi Git copiati');
     };
     document.getElementById('course-modal-body').innerHTML = `
+      ${toolsHtml}
       <p style="margin:0 0 8px;"><strong>Propedeuticità:</strong> ${escapeHtml(c.propedeuticita)}</p>
       <p style="margin:0 0 8px;"><strong>Modalità d'esame:</strong> ${escapeHtml(c.modalita)}</p>
       <p style="margin:0 0 16px;"><strong>Obiettivi formativi:</strong><br><span style="color:var(--muted);font-size:0.875rem;">${escapeHtml(c.obiettivi)}</span></p>
@@ -2177,6 +2203,11 @@
         `;
       }).join('');
 
+      const courseTools = getCourseTools(c.name);
+      const primaryTool = courseTools[0] || null;
+      const toolBtnHtml = primaryTool
+        ? `<a class="btn" href="${escapeHtml(primaryTool.webUrl)}" target="_blank" rel="noopener" title="${escapeHtml(primaryTool.subtitle || primaryTool.title)}">${SVG_ICONS.link} Suite Interattiva</a>`
+        : '';
       card.innerHTML = `
         <div>
           <div class="course-head">
@@ -2199,6 +2230,7 @@
           <button type="button" class="btn btn-primary" data-jump-files="${escapeHtml(c.name)}" data-jump-year="${escapeHtml(c.yearGroup)}">${SVG_ICONS.folder} File (${c.fileCount})</button>
           <button type="button" class="btn" data-jump-calendar="${escapeHtml(c.name)}">${SVG_ICONS.calendar} Appelli</button>
           <button type="button" class="btn" data-open-course="${idx}">${SVG_ICONS.book} Scheda</button>
+          ${toolBtnHtml}
         </div>
       `;
       card.querySelector('.pin-btn').addEventListener('click', (ev) => {

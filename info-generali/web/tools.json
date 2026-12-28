@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "tools": [
+    {
+      "id": "bdd-esame-30l-suite",
+      "course": "Basi di Dati",
+      "title": "BDD Esame 30L Suite",
+      "subtitle": "Compilatori offline AR, SQLite WASM, Vincoli, PL/SQL, Wizard UML e 192 esercizi 2022–2026",
+      "badge": "Web App + Desktop",
+      "webUrl": "https://carloj005.github.io/UNINA-INFORMATICA-BDD-Suite/",
+      "desktopReleasesUrl": "https://github.com/Carloj005/UNINA-INFORMATICA-BDD-Suite/releases",
+      "repoUrl": "https://github.com/Carloj005/UNINA-INFORMATICA-BDD-Suite",
+      "offlineReady": true
+    }
+  ]
+}

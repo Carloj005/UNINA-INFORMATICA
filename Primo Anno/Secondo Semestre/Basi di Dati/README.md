@@ -25,6 +25,16 @@ Obiettivo del corso è l'acquisizione delle metodologie per la progettazione e l
 
 ---
 
+## 🧪 Suite Interattiva di Preparazione Esame (UNINA BDD Esame 30L Suite)
+
+Progetto open-source della community `UNINA-INFORMATICA` per allenarsi allo scritto di Basi di Dati I con **compilatori locali offline** (Algebra Relazionale, SQLite WASM, Vincoli/Assertion, Oracle PL/SQL), **Linter Anti-AI**, **Wizard UML**, **192 esercizi verificati** e **Tutor AI opzionale** (CLI locali, Ollama/LM Studio, BYOK):
+
+- **[Apri Web App / PWA Offline](https://carloj005.github.io/UNINA-INFORMATICA-BDD-Suite/)** *(browser Desktop, Android e iOS — zero installazione)*
+- **[Scarica App Desktop (Windows, macOS, Linux)](https://github.com/Carloj005/UNINA-INFORMATICA-BDD-Suite/releases)**
+- **[Repository Codice Sorgente (GitHub)](https://github.com/Carloj005/UNINA-INFORMATICA-BDD-Suite)**
+
+---
+
 ## 🛠️ Strumenti Consigliati per Diagrammi UML ed E-R (Senza Watermark)
 
 Per la modellazione di diagrammi delle classi **UML**, statechart o schemi **Entità-Relazione** richiesta durante le esercitazioni e il progetto:
